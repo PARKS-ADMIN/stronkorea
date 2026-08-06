@@ -105,22 +105,22 @@ const SITE_DATA = {
 
   /* ────────────────────────────────────────────
      [4] 제품 갤러리
-     cat 값:  "press die" = 금형사업부  /  "laser" = 레이저사업부
+     cat 값:  "mold" = 금형사업부  /  "laser" = 레이저사업부
      name 은 자유롭게 바꾸세요. (예: "DOOR INR", "TRUNK LID")
      ──────────────────────────────────────────── */
   products: [
-    { img: "img/PRESSDIE1.jpg",  cat: "press die",  name: "프레스 금형 01" },
-    { img: "img/PRESSDIE2.jpg",  cat: "press die",  name: "프레스 금형 02" },
-    { img: "img/PRESSDIE3.jpg",  cat: "press die",  name: "프레스 금형 03" },
-    { img: "img/PRESSDIE4.jpg",  cat: "press die",  name: "프레스 금형 04" },
-    { img: "img/PRESSDIE5.jpg",  cat: "press died",  name: "프레스 금형 05" },
-    { img: "img/PRESSDIE6.jpg",  cat: "press die",  name: "프레스 금형 06" },
-    { img: "img/PRESSDIE7.jpg",  cat: "press die",  name: "프레스 금형 07" },
-    { img: "img/PRESSDIE8.jpg",  cat: "press die",  name: "프레스 금형 08" },
-    { img: "img/PRESSDIE9.jpg",  cat: "press die",  name: "프레스 금형 09" },
-    { img: "img/PRESSDIE10.jpg",  cat: "press die",  name: "프레스 금형 10" },
-    { img: "img/PRESSDIE11.jpg",  cat: "press die",  name: "프레스 금형 11" },
-    { img: "img/PRESSDIE12.jpg",  cat: "press die",  name: "프레스 금형 12" },
+    { img: "img/PRESSDIE1.jpg",  cat: "mold",  name: "프레스 금형 01" },
+    { img: "img/PRESSDIE2.jpg",  cat: "mold",  name: "프레스 금형 02" },
+    { img: "img/PRESSDIE3.jpg",  cat: "mold",  name: "프레스 금형 03" },
+    { img: "img/PRESSDIE4.jpg",  cat: "mold",  name: "프레스 금형 04" },
+    { img: "img/PRESSDIE5.jpg",  cat: "mold",  name: "프레스 금형 05" },
+    { img: "img/PRESSDIE6.jpg",  cat: "mold",  name: "프레스 금형 06" },
+    { img: "img/PRESSDIE7.jpg",  cat: "mold",  name: "프레스 금형 07" },
+    { img: "img/PRESSDIE8.jpg",  cat: "mold",  name: "프레스 금형 08" },
+    { img: "img/PRESSDIE9.jpg",  cat: "mold",  name: "프레스 금형 09" },
+    { img: "img/PRESSDIE10.jpg",  cat: "mold",  name: "프레스 금형 10" },
+    { img: "img/PRESSDIE11.jpg",  cat: "mold",  name: "프레스 금형 11" },
+    { img: "img/PRESSDIE12.jpg",  cat: "mold",  name: "프레스 금형 12" },
     { img: "img/laser01.jpg", cat: "laser", name: "레이저 절단·절곡품 01" },
     { img: "img/laser02.jpg", cat: "laser", name: "레이저 절단·절곡품 02" },
     { img: "img/laser03.jpg", cat: "laser", name: "레이저 절단·절곡품 03" },
