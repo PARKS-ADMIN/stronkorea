@@ -23,8 +23,9 @@ const SITE_DATA = {
      ──────────────────────────────────────────── */
   heroSlides: [
     { img: "img/spark.jpg", alt: "레이저 절단 작업" },
-    { img: "img/hero.jpg", alt: "프레스 금형" },
-    { img: "img/factory-front.jpg", alt: "스트론 공장 전경" },
+    { img: "img/sign.jpg", alt: "프레스 금형" },
+    { img: "img/DJI_0030.jpg", alt: "프레스 금형2" },
+    { img: "img/FACTORY.jpg", alt: "스트론 공장 전경" },
   ],
 
   /* ────────────────────────────────────────────
