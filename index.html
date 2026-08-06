@@ -276,7 +276,7 @@ footer{background:var(--dark);color:rgba(255,255,255,.62);padding:70px 0 40px;fo
   .eq-etc{grid-template-columns:repeat(3,1fr)}
   .profile{grid-template-columns:repeat(3,1fr)}
   .str-grid{grid-template-columns:repeat(2,1fr)}
-  .about-grid,.gl-grid,.loc-grid{grid-template-columns:1fr;gap:48px}
+  .about-grid,.gl-grid,.loc-grid,.biz-grid{grid-template-columns:1fr;gap:48px}
   .about-imgs .float{right:0;bottom:-26px}
 }
 @media(max-width:680px){
@@ -679,15 +679,39 @@ document.querySelectorAll('.m-menu a').forEach(function(a){a.onclick=function(){
 })();
 
 /* ── 등장 애니메이션 + 카운터 ── */
+function showReveal(el){
+  if(el.classList.contains('in')) return;
+  el.classList.add('in');
+  el.querySelectorAll('[data-count]').forEach(runCount);
+}
 var io=new IntersectionObserver(function(es){
   es.forEach(function(e){
     if(!e.isIntersecting)return;
-    e.target.classList.add('in'); io.unobserve(e.target);
-    e.target.querySelectorAll('[data-count]').forEach(runCount);
+    showReveal(e.target); io.unobserve(e.target);
   });
-},{threshold:.12});
+},{threshold:0, rootMargin:'200px 0px 200px 0px'});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+// 최종 안전장치: 스크롤 방식과 무관하게, 일정 시간 뒤엔 위치와 상관없이 전부 보이게 함
+// (콘텐츠가 화면 위치 계산 오차로 영원히 안 보이는 사고를 원천적으로 막기 위함)
+setTimeout(function(){
+  document.querySelectorAll('.reveal:not(.in)').forEach(showReveal);
+}, 2200);
+
 function runCount(el){
+  if(el.dataset.counted) return; el.dataset.counted='1';
+  var end=+el.dataset.count, suf=el.dataset.suffix||'', plain=el.dataset.plain, dur=1400, t0=null;
+  function fmt(n){return plain? String(n) : n.toLocaleString();}
+  function step(ts){
+    if(!t0)t0=ts; var p=Math.min((ts-t0)/dur,1); p=1-Math.pow(1-p,3);
+    el.childNodes[0].nodeValue=fmt(Math.round(end*p));
+    if(p<1)requestAnimationFrame(step); else el.childNodes[0].nodeValue=fmt(end)+suf;
+  }
+  requestAnimationFrame(step);
+}
+
+function runCount(el){
+  if(el.dataset.counted) return; el.dataset.counted='1';
   var end=+el.dataset.count, suf=el.dataset.suffix||'', plain=el.dataset.plain, dur=1400, t0=null;
   function fmt(n){return plain? String(n) : n.toLocaleString();}
   function step(ts){
