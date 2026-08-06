@@ -20,6 +20,8 @@ const SITE_DATA = {
      형식:  { date: "연도.월", text: "내용" },
      ──────────────────────────────────────────── */
   history: [
+    { date: "2025.02", text: "금형 빌드업 공법 및 장비 도입" },
+    { date: "2021.01", text: "특허등록 (제 10-2144287호)" },
     { date: "2020.02", text: "조달청 등록" },
     { date: "2020.01", text: "기업부설연구소 설립" },
     { date: "2019.09", text: "상표 등록" },
@@ -42,7 +44,7 @@ const SITE_DATA = {
     {
       name: "DOOSAN BM-1530m",
       sub: "고속 MCT 가공기 · 2019년식",
-      img: "img/mct.jpg",
+      img: "img/mct2.jpg",
       specs: [
         ["최대 RPM", "12,000"],
         ["X축 STROKE", "3,000mm"],
@@ -54,7 +56,7 @@ const SITE_DATA = {
     {
       name: "STRON-L3015",
       sub: "자체 개발 Fiber 레이저 · 2018년식",
-      img: "img/laser.jpg",
+      img: "img/laser1.jpg",
       specs: [
         ["레이저 출력", "1kW"],
         ["테이블", "3,000 × 1,500mm"],
@@ -66,7 +68,7 @@ const SITE_DATA = {
     {
       name: "OKUMA MCV-A",
       sub: "MCT 가공기",
-      img: "img/okuma.jpg",
+      img: "img/MCV-A.jpg",
       specs: [
         ["최대 RPM", "2,000"],
         ["X축 STROKE", "3,000mm"],
@@ -78,7 +80,7 @@ const SITE_DATA = {
     {
       name: "DAEWOO D-130E",
       sub: "수평 보링기",
-      img: "img/daewoo.jpg",
+      img: "img/BORING.jpg",
       specs: [
         ["스핀들 직경", "Ø130"],
         ["X축 STROKE", "1,800mm"],
@@ -95,7 +97,7 @@ const SITE_DATA = {
   equipmentEtc: [
     { name: "3차원 측정기 (HEXAGON)", img: "img/cmm.jpg" },
     { name: "선반", img: "img/lathe.jpg" },
-    { name: "밀링", img: "img/milling.jpg" },
+    { name: "연마기", img: "img/grinder.jpg" },
     { name: "절단기", img: "img/cutter.jpg" },
     { name: "절곡기", img: "img/bender.jpg" },
     { name: "레디알", img: "img/radial.jpg" },
@@ -103,22 +105,22 @@ const SITE_DATA = {
 
   /* ────────────────────────────────────────────
      [4] 제품 갤러리
-     cat 값:  "mold" = 금형사업부  /  "laser" = 레이저사업부
+     cat 값:  "press die" = 금형사업부  /  "laser" = 레이저사업부
      name 은 자유롭게 바꾸세요. (예: "DOOR INR", "TRUNK LID")
      ──────────────────────────────────────────── */
   products: [
-    { img: "img/mold01.jpg",  cat: "mold",  name: "프레스 금형 01" },
-    { img: "img/mold02.jpg",  cat: "mold",  name: "프레스 금형 02" },
-    { img: "img/mold03.jpg",  cat: "mold",  name: "프레스 금형 03" },
-    { img: "img/mold04.jpg",  cat: "mold",  name: "프레스 금형 04" },
-    { img: "img/mold05.jpg",  cat: "mold",  name: "프레스 금형 05" },
-    { img: "img/mold06.jpg",  cat: "mold",  name: "프레스 금형 06" },
-    { img: "img/mold07.jpg",  cat: "mold",  name: "프레스 금형 07" },
-    { img: "img/mold08.jpg",  cat: "mold",  name: "프레스 금형 08" },
-    { img: "img/mold09.jpg",  cat: "mold",  name: "프레스 금형 09" },
-    { img: "img/mold10.jpg",  cat: "mold",  name: "프레스 금형 10" },
-    { img: "img/mold11.jpg",  cat: "mold",  name: "프레스 금형 11" },
-    { img: "img/mold12.jpg",  cat: "mold",  name: "프레스 금형 12" },
+    { img: "img/press die1.jpg",  cat: "press die",  name: "프레스 금형 01" },
+    { img: "img/press die2.jpg",  cat: "press die",  name: "프레스 금형 02" },
+    { img: "img/press die3.jpg",  cat: "press die",  name: "프레스 금형 03" },
+    { img: "img/press die4.jpg",  cat: "press die",  name: "프레스 금형 04" },
+    { img: "img/press die5.jpg",  cat: "press died",  name: "프레스 금형 05" },
+    { img: "img/press die6.jpg",  cat: "press die",  name: "프레스 금형 06" },
+    { img: "img/press die7.jpg",  cat: "press die",  name: "프레스 금형 07" },
+    { img: "img/press die8.jpg",  cat: "press die",  name: "프레스 금형 08" },
+    { img: "img/press die9.jpg",  cat: "press die",  name: "프레스 금형 09" },
+    { img: "img/press die10.jpg",  cat: "press die",  name: "프레스 금형 10" },
+    { img: "img/press die11.jpg",  cat: "press die",  name: "프레스 금형 11" },
+    { img: "img/press die12.jpg",  cat: "press die",  name: "프레스 금형 12" },
     { img: "img/laser01.jpg", cat: "laser", name: "레이저 절단·절곡품 01" },
     { img: "img/laser02.jpg", cat: "laser", name: "레이저 절단·절곡품 02" },
     { img: "img/laser03.jpg", cat: "laser", name: "레이저 절단·절곡품 03" },
