@@ -341,11 +341,7 @@ footer{background:var(--dark);color:rgba(255,255,255,.62);padding:70px 0 40px;fo
 
 <!-- ══════════ Hero ══════════ -->
 <section class="hero" id="top">
-  <div class="slides">
-    <div class="slide on"><img src="img/spark.jpg" alt="레이저 절단 작업"></div>
-    <div class="slide"><img src="img/hero.jpg" alt="프레스 금형" loading="lazy"></div>
-    <div class="slide"><img src="img/factory-front.jpg" alt="스트론 공장 전경" loading="lazy"></div>
-  </div>
+  <div class="slides" id="slides"><!-- data.js --></div>
   <div class="wrap hero-inner">
     <span class="badge"><i></i>AUTOMOTIVE PRESS DIE &amp; LASER</span>
     <h1>정상(定常)으로<br><em>정상(頂上)</em>으로!</h1>
@@ -426,14 +422,14 @@ footer{background:var(--dark);color:rgba(255,255,255,.62);padding:70px 0 40px;fo
     </div>
     <div class="biz-grid">
       <a href="#products" class="biz reveal" data-cat="mold">
-        <img class="bg" src="img/hero.jpg" alt="프레스 금형" loading="lazy">
+        <img class="bg" id="biz-mold-img" src="img/hero.jpg" alt="프레스 금형" loading="lazy">
         <div class="no">01 — PRESS DIE</div>
         <h3>금형사업부</h3>
         <p>자동차 Body·Chassis 패널 금형 전문 생산. 1180MPa급 고장력 강판용 금형을 설계부터 T/O까지 일괄 제작합니다.</p>
         <div class="tags"><span>DOOR INR</span><span>SIDE SILL</span><span>WHEEL HOUSE</span><span>HOOD INR</span><span>TORSION BEAM</span></div>
       </a>
       <a href="#products" class="biz reveal" data-cat="laser">
-        <img class="bg" src="img/laser3.jpg" alt="레이저 절단·절곡" loading="lazy">
+        <img class="bg" id="biz-laser-img" src="img/laser3.jpg" alt="레이저 절단·절곡" loading="lazy">
         <div class="no">02 — LASER CUTTING &amp; BENDING</div>
         <h3>레이저사업부</h3>
         <p>자체 개발 Fiber 레이저 가공기 보유. 3000×1500 소재를 SS·SUS·AL까지 절단·절곡·사상 일괄 가공합니다.</p>
@@ -582,6 +578,18 @@ footer{background:var(--dark);color:rgba(255,255,255,.62);padding:70px 0 40px;fo
 <script>
 /* ── 데이터 렌더링 (data.js → 화면) ─────────────────── */
 (function(){
+  // 메인화면 배경 사진
+  var sl = document.getElementById('slides');
+  sl.innerHTML = SITE_DATA.heroSlides.map(function(s,i){
+    return '<div class="slide'+(i===0?' on':'')+'"><img src="'+s.img+'" alt="'+(s.alt||'')+'"'+(i===0?'':' loading="lazy"')+'></div>';
+  }).join('');
+
+  // 사업분야 카드 사진
+  SITE_DATA.business.forEach(function(b){
+    var el = document.getElementById('biz-'+b.key+'-img');
+    if(el) el.src = b.img;
+  });
+
   // 연혁
   var tl = document.getElementById('timeline');
   tl.innerHTML = SITE_DATA.history.map(function(h){
