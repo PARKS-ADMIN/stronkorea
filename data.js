@@ -70,11 +70,11 @@ const SITE_DATA = {
       sub: "MCT 가공기",
       img: "img/MCV-A.jpg",
       specs: [
-        ["최대 RPM", "2,000"],
+        ["최대 RPM", "3,600"],
         ["X축 STROKE", "3,000mm"],
         ["Y축 통과폭", "1,650mm"],
         ["테이블", "3,100 × 1,200mm"],
-        ["NC 시스템", "OSP-7000M"],
+        ["NC 시스템", "OSP-5020M"],
       ],
     },
     {
@@ -96,7 +96,7 @@ const SITE_DATA = {
      ──────────────────────────────────────────── */
   equipmentEtc: [
     { name: "3차원 측정기 (HEXAGON)", img: "img/cmm.jpg" },
-    { name: "선반", img: "img/LATHER.jpg" },
+    { name: "선반", img: "img/LATHE.jpg" },
     { name: "연마기", img: "img/GRINDER.jpg" },
     { name: "절단기", img: "img/CUTTER.jpg" },
     { name: "절곡기", img: "img/BENDER.jpg" },
