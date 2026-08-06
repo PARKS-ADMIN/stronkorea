@@ -578,44 +578,73 @@ footer{background:var(--dark);color:rgba(255,255,255,.62);padding:70px 0 40px;fo
 <script>
 /* ── 데이터 렌더링 (data.js → 화면) ─────────────────── */
 (function(){
+  var DEFAULT_HERO = [
+    { img: "img/spark.jpg", alt: "레이저 절단 작업" },
+    { img: "img/hero.jpg", alt: "프레스 금형" },
+    { img: "img/factory-front.jpg", alt: "스트론 공장 전경" }
+  ];
+  var DEFAULT_BIZ = [
+    { key: "mold", img: "img/hero.jpg" },
+    { key: "laser", img: "img/laser3.jpg" }
+  ];
+
+  function safe(name, fn){
+    try{ fn(); }
+    catch(e){ console.error('[data.js 렌더링 오류: '+name+']', e); }
+  }
+
   // 메인화면 배경 사진
-  var sl = document.getElementById('slides');
-  sl.innerHTML = SITE_DATA.heroSlides.map(function(s,i){
-    return '<div class="slide'+(i===0?' on':'')+'"><img src="'+s.img+'" alt="'+(s.alt||'')+'"'+(i===0?'':' loading="lazy"')+'></div>';
-  }).join('');
+  safe('heroSlides', function(){
+    var list = (SITE_DATA.heroSlides && SITE_DATA.heroSlides.length) ? SITE_DATA.heroSlides : DEFAULT_HERO;
+    var sl = document.getElementById('slides');
+    sl.innerHTML = list.map(function(s,i){
+      return '<div class="slide'+(i===0?' on':'')+'"><img src="'+s.img+'" alt="'+(s.alt||'')+'"'+(i===0?'':' loading="lazy"')+'></div>';
+    }).join('');
+  });
 
   // 사업분야 카드 사진
-  SITE_DATA.business.forEach(function(b){
-    var el = document.getElementById('biz-'+b.key+'-img');
-    if(el) el.src = b.img;
+  safe('business', function(){
+    var list = (SITE_DATA.business && SITE_DATA.business.length) ? SITE_DATA.business : DEFAULT_BIZ;
+    list.forEach(function(b){
+      var el = document.getElementById('biz-'+b.key+'-img');
+      if(el) el.src = b.img;
+    });
   });
 
   // 연혁
-  var tl = document.getElementById('timeline');
-  tl.innerHTML = SITE_DATA.history.map(function(h){
-    return '<div class="tl"><div class="d">'+h.date+'</div><div class="t">'+h.text+'</div></div>';
-  }).join('');
+  safe('history', function(){
+    var tl = document.getElementById('timeline');
+    tl.innerHTML = SITE_DATA.history.map(function(h){
+      return '<div class="tl"><div class="d">'+h.date+'</div><div class="t">'+h.text+'</div></div>';
+    }).join('');
+  });
 
   // 주요 설비
-  var em = document.getElementById('eqmain');
-  em.innerHTML = SITE_DATA.equipmentMain.map(function(e){
-    var rows = e.specs.map(function(s){return '<tr><td>'+s[0]+'</td><td>'+s[1]+'</td></tr>';}).join('');
-    return '<div class="eqc"><div class="im"><img src="'+e.img+'" alt="'+e.name+'" loading="lazy"></div>'+
-      '<div class="bd"><h4>'+e.name+'</h4><div class="sub">'+e.sub+'</div><table>'+rows+'</table></div></div>';
-  }).join('');
+  safe('equipmentMain', function(){
+    var em = document.getElementById('eqmain');
+    em.innerHTML = SITE_DATA.equipmentMain.map(function(e){
+      var rows = e.specs.map(function(s){return '<tr><td>'+s[0]+'</td><td>'+s[1]+'</td></tr>';}).join('');
+      return '<div class="eqc"><div class="im"><img src="'+e.img+'" alt="'+e.name+'" loading="lazy"></div>'+
+        '<div class="bd"><h4>'+e.name+'</h4><div class="sub">'+e.sub+'</div><table>'+rows+'</table></div></div>';
+    }).join('');
+  });
 
   // 보조 설비
-  var ee = document.getElementById('eqetc');
-  ee.innerHTML = SITE_DATA.equipmentEtc.map(function(e){
-    return '<div class="eqe"><div class="im"><img src="'+e.img+'" alt="'+e.name+'" loading="lazy"></div><p>'+e.name+'</p></div>';
-  }).join('');
+  safe('equipmentEtc', function(){
+    var ee = document.getElementById('eqetc');
+    ee.innerHTML = SITE_DATA.equipmentEtc.map(function(e){
+      return '<div class="eqe"><div class="im"><img src="'+e.img+'" alt="'+e.name+'" loading="lazy"></div><p>'+e.name+'</p></div>';
+    }).join('');
+  });
 
   // 제품 갤러리
-  var gal = document.getElementById('gal');
-  gal.innerHTML = SITE_DATA.products.map(function(p,i){
-    return '<figure class="g-item" data-cat="'+p.cat+'" data-i="'+i+'">'+
-      '<img src="'+p.img+'" alt="'+p.name+'" loading="lazy"><figcaption class="cap">'+p.name+'</figcaption></figure>';
-  }).join('');
+  safe('products', function(){
+    var gal = document.getElementById('gal');
+    gal.innerHTML = SITE_DATA.products.map(function(p,i){
+      return '<figure class="g-item" data-cat="'+p.cat+'" data-i="'+i+'">'+
+        '<img src="'+p.img+'" alt="'+p.name+'" loading="lazy"><figcaption class="cap">'+p.name+'</figcaption></figure>';
+    }).join('');
+  });
 })();
 
 /* ── 헤더: 스크롤 숨김 + 맨위 버튼 ── */

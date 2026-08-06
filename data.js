@@ -122,7 +122,7 @@ const SITE_DATA = {
     { name: "연마기", img: "img/GRINDER.jpg" },
     { name: "절단기", img: "img/CUTTER.jpg" },
     { name: "절곡기", img: "img/BENDER.jpg" },
-    { name: "레디알", img: "img/RADIAL.jpg" },
+    { name: "레디알", img: "img/radial.jpg" },
   ],
 
   /* ────────────────────────────────────────────
