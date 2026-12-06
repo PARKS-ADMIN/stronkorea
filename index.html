@@ -3,783 +3,663 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STRON 스트론 | 자동차 프레스 금형 · 레이저 절단/절곡</title>
-<meta name="description" content="스트론(STRON)은 자동차 Body·Chassis 프레스 금형과 파이버 레이저 절단·절곡 전문 기업입니다. 1180MPa급 고장력 강판 금형, 자체 개발 Fiber 레이저 가공기 보유. 대구 성서산업단지.">
-<meta property="og:title" content="STRON 스트론 — 정상(定常)으로 정상(頂上)으로!">
+<title>STRON 스트론 — 자동차 프레스 금형 · 레이저 절단/절곡</title>
+<meta name="description" content="스트론(STRON)은 대구 성서산업단지의 자동차 차체·섀시 프레스 금형 및 파이버 레이저 절단·절곡 전문기업입니다. 1,180MPa급 고장력 강판 금형, 자체 개발 Fiber 레이저 가공기 보유.">
+<meta property="og:title" content="STRON 스트론 — 정상(定常)으로 정상(頂上)으로">
 <meta property="og:description" content="자동차 프레스 금형 · 레이저 절단/절곡 전문기업">
+<meta name="theme-color" content="#111315">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --red:#D6202B; --red-deep:#AF141E; --red-soft:#FDEDEE;
-  --ink:#141312; --ink-2:#2b2926; --gray:#75716b; --gray-2:#a5a09b;
-  --line:#e9e6e1; --paper:#ffffff; --paper-warm:#f7f5f2; --dark:#161514;
-  --maxw:1200px; --radius:18px;
-  --font:"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ink:#111315; --ink-2:#2c3035; --mute:#6b7177; --faint:#9aa0a6;
+  --line:#e4e6e9; --mist:#f4f5f6; --paper:#fff; --night:#0e1012;
+  --red:#d51a20; --red-ink:#b3141a;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --wrap:1240px; --pad:32px; --hdr:76px; --r:12px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:var(--font);color:var(--ink);background:var(--paper);line-height:1.75;letter-spacing:-0.01em;-webkit-font-smoothing:antialiased}
-::selection{background:var(--red);color:#fff}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hdr)}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:16px;line-height:1.7;letter-spacing:-.01em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
-button{font-family:inherit;cursor:pointer;border:0;background:none}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:4px}
+::selection{background:var(--red);color:#fff}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono);letter-spacing:.02em}
+.num{font-variant-numeric:tabular-nums}
 
-/* ───────── Header ───────── */
-header{position:fixed;inset:0 0 auto 0;z-index:200;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,0,0,.05);transition:transform .35s ease}
-header.hide{transform:translateY(-100%)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
-.logo img{height:44px;width:auto}
-.menu{display:flex;gap:6px;list-style:none}
-.menu a{display:block;padding:10px 16px;font-weight:600;font-size:15.5px;border-radius:100px;transition:.2s;color:var(--ink-2)}
-.menu a:hover{background:var(--red-soft);color:var(--red)}
-.menu a.on{background:var(--red);color:#fff}
-.nav-right{display:flex;align-items:center;gap:18px}
-.nav-tel{text-align:right;line-height:1.3}
-.nav-tel b{color:var(--red);font-size:16px;font-weight:800;letter-spacing:0}
-.nav-tel span{display:block;font-size:11px;color:var(--gray);letter-spacing:.14em}
-.burger{display:none;width:44px;height:44px;border-radius:12px;position:relative;z-index:300}
-.burger span{position:absolute;left:11px;right:11px;height:2px;background:var(--ink);border-radius:2px;transition:.3s}
-.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:28px}
-body.menu-open .burger span:nth-child(1){top:22px;transform:rotate(45deg)}
-body.menu-open .burger span:nth-child(2){opacity:0}
-body.menu-open .burger span:nth-child(3){top:22px;transform:rotate(-45deg)}
+/* ── Header ── */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;height:var(--hdr);color:#fff;transition:background .3s,color .3s,box-shadow .3s}
+.hdr .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.hdr.solid{background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.brand{position:relative;display:block;height:40px;width:84px;flex:none}
+.brand img{position:absolute;inset:0;height:40px;width:auto;transition:opacity .3s}
+.brand .on-dark{opacity:1}.brand .on-light{opacity:0}
+.hdr.solid .brand .on-dark{opacity:0}.hdr.solid .brand .on-light{opacity:1}
+.nav{display:flex;align-items:center;gap:6px;list-style:none}
+.nav a{display:block;padding:8px 14px;font-size:15px;font-weight:500;border-radius:8px;opacity:.88;transition:opacity .2s,background .2s}
+.nav a:hover{opacity:1;background:rgba(127,127,127,.12)}
+.nav a.cur{opacity:1}
+.hdr.solid .nav a.cur{color:var(--red)}
+.hdr-cta{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:8px;font-size:14.5px;font-weight:600;background:var(--red);color:#fff;transition:background .2s;flex:none}
+.hdr-cta:hover{background:var(--red-ink)}
+.burger{display:none;width:44px;height:44px;margin-right:-10px;position:relative}
+.burger i{position:absolute;left:11px;right:11px;height:2px;background:currentColor;border-radius:2px;transition:transform .3s,opacity .3s}
+.burger i:nth-child(1){top:16px}.burger i:nth-child(2){top:21px}.burger i:nth-child(3){top:26px}
+.menu-open .burger i:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.menu-open .burger i:nth-child(2){opacity:0}
+.menu-open .burger i:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:40;background:var(--paper);padding:calc(var(--hdr) + 24px) var(--pad) 40px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.menu-open .mnav{opacity:1;visibility:visible}
+.mnav a{font-size:26px;font-weight:600;padding:12px 0;border-bottom:1px solid var(--line);letter-spacing:-.02em}
+.mnav .m-foot{margin-top:auto;padding-top:28px}
+.mnav .m-foot small{display:block;color:var(--mute);font-size:13px}
+.mnav .m-foot a{border:0;font-size:24px;color:var(--red);padding:2px 0}
 
-/* Mobile full menu */
-.m-menu{position:fixed;inset:0;z-index:250;background:rgba(20,19,18,.97);backdrop-filter:blur(8px);display:flex;flex-direction:column;justify-content:center;padding:40px 8vw;opacity:0;visibility:hidden;transition:.35s}
-body.menu-open .m-menu{opacity:1;visibility:visible}
-.m-menu a{color:#fff;font-size:clamp(26px,7vw,40px);font-weight:800;padding:12px 0;opacity:0;transform:translateY(16px);transition:.4s}
-body.menu-open .m-menu a{opacity:1;transform:none}
-.m-menu a:nth-child(2){transition-delay:.05s}.m-menu a:nth-child(3){transition-delay:.1s}
-.m-menu a:nth-child(4){transition-delay:.15s}.m-menu a:nth-child(5){transition-delay:.2s}
-.m-menu a em{font-style:normal;color:var(--red);font-size:.5em;vertical-align:super;margin-right:10px;font-weight:700}
-.m-menu .m-tel{margin-top:34px;color:rgba(255,255,255,.55);font-size:15px;font-weight:400;opacity:0;transition:.4s .25s}
-body.menu-open .m-menu .m-tel{opacity:1}
-.m-menu .m-tel b{color:#fff;font-size:20px;display:block}
-
-/* ───────── Hero ───────── */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--dark)}
-.slides,.slide{position:absolute;inset:0}
-.slide{opacity:0;transition:opacity 1.6s ease}
+/* ── Hero ── */
+.hero{position:relative;height:100vh;height:100svh;min-height:600px;color:#fff;background:var(--night);overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
 .slide.on{opacity:1}
-.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1);}
-.slide.on img{animation:kb 7s linear forwards}
-@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
-.hero::after{content:"";position:absolute;inset:0;background:
-  linear-gradient(100deg,rgba(8,8,7,.92) 0%,rgba(8,8,7,.72) 32%,rgba(8,8,7,.32) 60%,rgba(8,8,7,.08) 85%),
-  linear-gradient(180deg,rgba(16,15,14,.35) 0%,rgba(16,15,14,.05) 32%,rgba(16,15,14,.82) 100%)}
-.hero h1,.hero .sub-en,.hero p.lead{text-shadow:0 2px 24px rgba(0,0,0,.45)}
-.hero-inner{position:relative;z-index:2;width:100%;padding:140px 0 90px}
-.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.22em;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:9px 18px;border-radius:100px;backdrop-filter:blur(6px)}
-.badge i{width:7px;height:7px;border-radius:50%;background:var(--red);display:inline-block}
-.hero h1{font-size:clamp(42px,7.4vw,92px);font-weight:800;line-height:1.08;letter-spacing:-0.035em;margin-top:28px}
-.hero h1 em{font-style:normal;color:var(--red);-webkit-text-stroke:0}
-.hero .sub-en{font-size:clamp(13px,1.7vw,18px);font-weight:700;letter-spacing:.24em;color:rgba(255,255,255,.75);margin-top:18px;text-transform:uppercase}
-.hero p.lead{max-width:560px;margin-top:22px;color:rgba(255,255,255,.85);font-weight:400;font-size:clamp(15px,1.6vw,17.5px)}
-.hero-actions{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15.5px;padding:16px 30px;border-radius:100px;transition:.22s;border:1px solid transparent}
-.btn .ar{transition:transform .22s}
-.btn:hover .ar{transform:translateX(4px)}
-.btn-red{background:var(--red);color:#fff;box-shadow:0 10px 30px rgba(214,32,43,.35)}
-.btn-red:hover{background:var(--red-deep)}
-.btn-glass{border-color:rgba(255,255,255,.4);color:#fff;background:rgba(255,255,255,.06);backdrop-filter:blur(6px)}
-.btn-glass:hover{background:rgba(255,255,255,.16)}
-.hero-meta{display:flex;gap:36px;margin-top:56px;padding-top:26px;border-top:1px solid rgba(255,255,255,.2);flex-wrap:wrap}
-.hm{min-width:120px}
-.hm b{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.02em}
-.hm span{display:block;font-size:13px;color:rgba(255,255,255,.65);margin-top:2px}
-.dots{position:absolute;right:26px;bottom:30px;z-index:3;display:flex;gap:8px}
-.dots button{width:26px;height:4px;border-radius:4px;background:rgba(255,255,255,.35);transition:.25s}
-.dots button.on{background:#fff;width:38px}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 8s ease-out}
+.slide.on img{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(180deg,rgba(10,11,12,.55) 0%,rgba(10,11,12,0) 22%),
+  linear-gradient(0deg,rgba(10,11,12,.9) 0%,rgba(10,11,12,.45) 48%,rgba(10,11,12,.1) 75%),
+  linear-gradient(90deg,rgba(10,11,12,.66) 0%,rgba(10,11,12,.3) 45%,rgba(10,11,12,0) 70%)}
+.hero-in{position:absolute;inset:auto 0 0;z-index:2;padding-bottom:64px}
+.hero .eyebrow{font-size:12.5px;color:rgba(255,255,255,.78);display:flex;align-items:center;gap:12px}
+.hero .eyebrow::before{content:"";width:28px;height:1px;background:rgba(255,255,255,.6)}
+.hero h1{margin-top:22px;font-size:clamp(40px,6.4vw,88px);line-height:1.08;font-weight:700;letter-spacing:-.035em}
+.hero h1 .r{color:var(--red)}
+.hero .lead{margin-top:22px;max-width:560px;font-size:clamp(15.5px,1.4vw,18px);color:rgba(255,255,255,.82);line-height:1.65}
+.hero-row{margin-top:36px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:10px;font-size:15.5px;font-weight:600;transition:background .2s,color .2s,border-color .2s}
+.btn .ar{transition:transform .2s}
+.btn:hover .ar{transform:translateX(3px)}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:var(--red-ink)}
+.btn-glass{border:1px solid rgba(255,255,255,.4);color:#fff}
+.btn-glass:hover{background:rgba(255,255,255,.12)}
+.btn-line{border:1px solid var(--line);color:var(--ink)}
+.btn-line:hover{border-color:var(--ink)}
+.ctr{display:flex;align-items:center;gap:14px;font-size:12.5px;color:rgba(255,255,255,.78)}
+.ctr .bars{display:flex;gap:6px}
+.ctr button{width:34px;height:20px;position:relative}
+.ctr button::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:rgba(255,255,255,.3)}
+.ctr button span{position:absolute;left:0;top:9px;height:2px;width:0;background:#fff}
+.ctr button.on span{animation:fill var(--dur,6s) linear forwards}
+.ctr button.done span{width:100%}
+@keyframes fill{to{width:100%}}
 
-/* ───────── Marquee ───────── */
-.marquee{background:var(--dark);color:#fff;overflow:hidden;padding:18px 0;border-top:1px solid rgba(255,255,255,.06)}
-.mq-track{display:flex;gap:48px;width:max-content;animation:mq 30s linear infinite;white-space:nowrap;font-weight:700;font-size:15px;letter-spacing:.18em}
-.mq-track span{opacity:.85}
-.mq-track em{font-style:normal;color:var(--red)}
-@keyframes mq{to{transform:translateX(-50%)}}
+/* ── Sections ── */
+.sec{padding:128px 0}
+.sec.mist{background:var(--mist)}
+.lbl{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--mute);text-transform:uppercase}
+.lbl::before{content:"";width:8px;height:8px;background:var(--red)}
+.h2{margin-top:18px;font-size:clamp(30px,3.6vw,46px);font-weight:700;letter-spacing:-.03em;line-height:1.2}
+.sub{margin-top:14px;color:var(--mute);font-size:17px;max-width:620px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:56px;flex-wrap:wrap}
 
-/* ───────── Common section ───────── */
-section{padding:120px 0}
-.sec-head{margin-bottom:60px}
-.sec-tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.22em;color:var(--red);text-transform:uppercase}
-.sec-tag::before{content:"";width:26px;height:2px;background:var(--red);display:inline-block}
-.sec-title{font-size:clamp(30px,4.4vw,46px);font-weight:800;letter-spacing:-.03em;margin-top:14px;line-height:1.22}
-.sec-desc{color:var(--gray);margin-top:16px;max-width:680px;font-weight:400;font-size:17px}
-.center{text-align:center}
-.center .sec-tag{justify-content:center}
-.center .sec-tag::before{display:none}
-.center .sec-desc{margin-left:auto;margin-right:auto}
+/* About */
+.state{font-size:clamp(26px,3.1vw,42px);font-weight:600;line-height:1.38;letter-spacing:-.03em;max-width:1000px;margin-top:22px}
+.state em{font-style:normal;color:var(--faint)}
+.about-grid{margin-top:72px;display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}
+.ph{border-radius:var(--r);overflow:hidden;background:var(--mist)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.about-ph{aspect-ratio:4/3}
+.about-txt p{color:var(--ink-2);font-size:16.5px}
+.about-txt p+p{margin-top:14px}
+.figs{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.fig{padding:22px 0 20px;border-bottom:1px solid var(--line)}
+.fig:nth-child(odd){padding-right:20px;border-right:1px solid var(--line)}
+.fig:nth-child(even){padding-left:24px}
+.fig b{display:block;font-size:clamp(26px,2.6vw,34px);font-weight:700;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
+.fig b small{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--mute);margin-left:4px;letter-spacing:0}
+.fig span{display:block;margin-top:6px;font-size:14px;color:var(--mute)}
 
-/* ───────── About ───────── */
-.about{background:var(--paper-warm)}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
-.about-imgs{position:relative}
-.about-imgs .main{border-radius:var(--radius);overflow:hidden;box-shadow:0 30px 60px rgba(20,19,18,.16)}
-.about-imgs .main img{width:100%;aspect-ratio:4/3.1;object-fit:cover}
-.about-imgs .float{position:absolute;right:-24px;bottom:-34px;width:44%;border-radius:14px;overflow:hidden;border:6px solid var(--paper-warm);box-shadow:0 18px 40px rgba(20,19,18,.18)}
-.about-imgs .float img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.about-text h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;line-height:1.32;letter-spacing:-.025em}
-.about-text h2 b{color:var(--red)}
-.about-text p{color:var(--ink-2);margin-top:20px;font-weight:400;font-size:16.5px}
-.counters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
-.cnt{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 18px;text-align:center}
-.cnt b{font-size:clamp(22px,2.6vw,30px);font-weight:800;color:var(--red);letter-spacing:-.02em}
-.cnt span{display:block;font-size:13px;color:var(--gray);margin-top:4px}
+/* Title block (도면 표제란) */
+.tblock{margin-top:88px;border:1.5px solid var(--ink);display:grid;grid-template-columns:180px repeat(3,1fr)}
+.tb{border-left:1px solid var(--ink);border-top:1px solid var(--ink);padding:14px 18px 16px;min-width:0}
+.tb .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--mute);text-transform:uppercase;display:flex;justify-content:space-between;gap:8px}
+.tb .v{margin-top:6px;font-size:15.5px;font-weight:600;letter-spacing:-.01em}
+.tb .v small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+.tb-logo{grid-row:span 3;border-left:0;border-top:0;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.tb-logo img{width:110px;height:auto}
+.tb-logo .mono{font-size:10.5px;color:var(--mute);line-height:1.6}
+.tblock > .tb:nth-child(2),.tblock > .tb:nth-child(3),.tblock > .tb:nth-child(4){border-top:0}
+.tb.wide{grid-column:span 2}
+.tb-note{margin-top:10px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.06em}
 
-/* profile bento */
-.profile{margin-top:80px;display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
-.pf{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 22px;transition:.25s}
-.pf:hover{border-color:var(--red);transform:translateY(-3px)}
-.pf .k{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--red)}
-.pf .v{margin-top:8px;font-weight:700;font-size:16.5px}
-.pf .v small{display:block;color:var(--gray);font-weight:400;font-size:13px;margin-top:2px}
+/* Business */
+.biz{display:grid;grid-template-columns:1.15fr 1fr;gap:72px;align-items:center}
+.biz+.biz{margin-top:112px}
+.biz.flip .biz-ph{order:2}
+.biz-ph{aspect-ratio:5/4}
+.biz .k{font-family:var(--mono);font-size:12.5px;color:var(--red);letter-spacing:.06em}
+.biz h3{margin-top:12px;font-size:clamp(26px,2.6vw,34px);font-weight:700;letter-spacing:-.03em}
+.biz p{margin-top:14px;color:var(--ink-2);font-size:16.5px}
+.spec{margin-top:28px;border-top:1px solid var(--line)}
+.spec div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.spec dt{color:var(--mute)}
+.spec dd{font-weight:500}
+.more{margin-top:28px;display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;border-bottom:1.5px solid var(--ink);padding-bottom:3px}
+.more .ar{transition:transform .2s}
+.more:hover .ar{transform:translateX(3px)}
 
-/* ───────── Timeline ───────── */
-.timeline{position:relative;max-width:760px;margin:0 auto;padding-left:30px}
-.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--red),var(--line))}
-.tl{position:relative;padding:0 0 34px 26px}
-.tl::before{content:"";position:absolute;left:-30px;top:7px;width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--red);box-shadow:0 0 0 4px var(--red-soft)}
-.tl .d{font-weight:800;color:var(--red);font-size:15px;letter-spacing:.02em}
-.tl .t{margin-top:4px;font-size:16.5px;color:var(--ink-2);font-weight:500}
+/* Products */
+.tabs{display:inline-flex;padding:4px;background:var(--mist);border-radius:10px;gap:2px}
+.tab{height:40px;padding:0 18px;border-radius:8px;font-size:14.5px;font-weight:600;color:var(--mute);transition:background .2s,color .2s}
+.tab:hover{color:var(--ink)}
+.tab.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.tab .c{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-left:6px;font-weight:400}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 20px}
+.g{cursor:zoom-in}
+.g .ph{aspect-ratio:4/3}
+.g .ph img{transition:transform .5s ease}
+.g:hover .ph img{transform:scale(1.04)}
+.g figcaption{margin-top:12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14.5px;font-weight:500}
+.g figcaption span{font-family:var(--mono);font-size:11px;color:var(--faint);flex:none;text-transform:uppercase}
+.gal-more{margin-top:52px;text-align:center}
 
-/* ───────── Business cards ───────── */
-.biz-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-.biz{position:relative;border-radius:22px;overflow:hidden;color:#fff;min-height:480px;display:flex;flex-direction:column;justify-content:flex-end;padding:40px;isolation:isolate}
-.biz img.bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.3,1)}
-.biz:hover img.bg{transform:scale(1.06)}
-.biz::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(6deg,rgba(16,15,14,.9) 12%,rgba(16,15,14,.32) 58%,rgba(16,15,14,.12) 100%)}
-.biz .no{font-size:13px;font-weight:800;letter-spacing:.22em;color:#ff6b72}
-.biz h3{font-size:clamp(24px,2.8vw,30px);font-weight:800;margin-top:10px;letter-spacing:-.02em}
-.biz p{color:rgba(255,255,255,.88);font-weight:400;margin-top:12px;font-size:15.5px;max-width:440px}
-.biz .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.biz .tags span{font-size:12.5px;font-weight:600;border:1px solid rgba(255,255,255,.4);padding:6px 13px;border-radius:100px;backdrop-filter:blur(4px)}
+/* Equipment */
+.eq-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.eq{background:#fff;border-radius:var(--r);overflow:hidden;display:grid;grid-template-columns:44% 1fr}
+.eq .ph{border-radius:0;height:100%;min-height:220px;aspect-ratio:auto}
+.eq-b{padding:26px 28px 24px}
+.eq h3{font-size:19px;font-weight:700;letter-spacing:-.02em}
+.eq .s{margin-top:4px;font-size:13.5px;color:var(--red)}
+.eq table{margin-top:16px;width:100%;border-collapse:collapse;font-size:14px}
+.eq td{padding:8px 0;border-top:1px solid var(--line)}
+.eq td:first-child{color:var(--mute)}
+.eq td:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.etc-h{margin:64px 0 20px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:12px}
+.etc-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.etc{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.et .ph{aspect-ratio:4/3;background:#fff}
+.et p{margin-top:10px;font-size:14px;font-weight:500}
 
-/* ───────── Products gallery ───────── */
-.prod{background:var(--dark);color:#fff}
-.prod .sec-tag{color:#ff6b72}.prod .sec-tag::before{background:#ff6b72}
-.prod .sec-title{color:#fff}
-.prod .sec-desc{color:rgba(255,255,255,.65)}
-.tabs{display:flex;gap:10px;margin:40px 0 30px;flex-wrap:wrap}
-.tab{padding:12px 24px;border-radius:100px;border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.8);font-weight:700;font-size:14.5px;transition:.22s}
-.tab:hover{border-color:#fff;color:#fff}
-.tab.on{background:var(--red);border-color:var(--red);color:#fff}
-.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.g-item{position:relative;border-radius:14px;overflow:hidden;cursor:zoom-in;background:#232120;aspect-ratio:4/3}
-.g-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease,opacity .3s}
-.g-item:hover img{transform:scale(1.07)}
-.g-item .cap{position:absolute;inset:auto 0 0 0;padding:26px 14px 12px;font-size:13px;font-weight:600;background:linear-gradient(transparent,rgba(0,0,0,.72));opacity:0;transition:.3s;letter-spacing:.02em}
-.g-item:hover .cap{opacity:1}
-.g-item.hidden{display:none}
+/* History */
+.hist{display:grid;grid-template-columns:1fr 1.6fr;gap:80px}
+.hist-l{position:sticky;top:calc(var(--hdr) + 40px);align-self:start}
+.yr{display:grid;grid-template-columns:110px 1fr;gap:24px;padding:30px 0;border-top:1px solid var(--line)}
+.yr:last-child{border-bottom:1px solid var(--line)}
+.yr h3{font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1.2;font-variant-numeric:tabular-nums}
+.yr:first-child h3{color:var(--red)}
+.yr ul{list-style:none}
+.yr li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:5px 0;font-size:16px}
+.yr li .m{font-family:var(--mono);font-size:13px;color:var(--faint);padding-top:3px}
 
-/* lightbox */
-.lb{position:fixed;inset:0;z-index:400;background:rgba(12,11,10,.94);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:.28s}
+/* Contact */
+.contact{background:var(--night);color:#fff}
+.contact .lbl{color:rgba(255,255,255,.55)}
+.ct-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:72px;align-items:start}
+.contact .h2{color:#fff}
+.contact .sub{color:rgba(255,255,255,.6)}
+.tel{display:inline-block;margin-top:40px;font-size:clamp(36px,4.6vw,60px);font-weight:700;letter-spacing:-.03em;line-height:1;transition:color .2s}
+.tel:hover{color:var(--red)}
+.ct-list{margin-top:40px;border-top:1px solid rgba(255,255,255,.14)}
+.ct-list div{display:grid;grid-template-columns:90px 1fr;gap:16px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:15.5px}
+.ct-list dt{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.5);padding-top:3px;letter-spacing:.06em}
+.ct-list a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.contact .btns{margin-top:32px}
+.contact .btn-line{border-color:rgba(255,255,255,.3);color:#fff}
+.contact .btn-line:hover{border-color:#fff}
+.map{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3.4;background:#1b1e21}
+.map iframe{width:100%;height:100%;border:0;display:block}
+
+footer{background:var(--night);color:rgba(255,255,255,.5);font-size:13.5px;border-top:1px solid rgba(255,255,255,.1)}
+footer .wrap{padding-top:36px;padding-bottom:40px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer img{height:30px;width:auto;opacity:.9}
+footer .inf{line-height:1.8}
+footer .nw{white-space:nowrap}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(10,11,12,.94);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
 .lb.on{opacity:1;visibility:visible}
-.lb img{max-width:88vw;max-height:80vh;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.lb .lb-cap{position:absolute;bottom:34px;left:0;right:0;text-align:center;color:#fff;font-weight:600;font-size:15px}
-.lb button{position:absolute;color:#fff;font-size:26px;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.1);transition:.2s;display:flex;align-items:center;justify-content:center}
-.lb button:hover{background:var(--red)}
-.lb .x{top:24px;right:24px}
-.lb .pv{left:20px;top:50%;transform:translateY(-50%)}
-.lb .nx{right:20px;top:50%;transform:translateY(-50%)}
+.lb img{max-width:min(1100px,90vw);max-height:78vh;border-radius:8px}
+.lb .cap{position:absolute;left:0;right:0;bottom:28px;text-align:center;color:#fff;font-size:15px}
+.lb .cap span{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.5);margin-left:10px}
+.lb button{position:absolute;width:52px;height:52px;border-radius:50%;color:#fff;font-size:22px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;transition:background .2s}
+.lb button:hover{background:rgba(255,255,255,.2)}
+.lb .x{top:20px;right:20px}.lb .pv{left:20px;top:50%;margin-top:-26px}.lb .nx{right:20px;top:50%;margin-top:-26px}
 
-/* ───────── Equipment ───────── */
-.equip{background:var(--paper-warm)}
-.eq-main{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.eqc{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:44% 56%;transition:.25s}
-.eqc:hover{box-shadow:0 24px 50px rgba(20,19,18,.1);transform:translateY(-3px)}
-.eqc .im{background:#eee;min-height:230px}
-.eqc .im img{width:100%;height:100%;object-fit:cover}
-.eqc .bd{padding:24px 24px 20px}
-.eqc h4{font-size:18px;font-weight:800;letter-spacing:-.01em}
-.eqc .sub{color:var(--red);font-size:13px;font-weight:700;margin-top:3px}
-.eqc table{width:100%;margin-top:14px;border-collapse:collapse;font-size:13.5px}
-.eqc td{padding:6px 0;border-bottom:1px solid var(--paper-warm)}
-.eqc td:first-child{color:var(--gray);width:46%}
-.eqc td:last-child{font-weight:600;text-align:right}
-.eq-etc{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:26px}
-.eqe{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:center;transition:.25s}
-.eqe:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,19,18,.08)}
-.eqe .im{aspect-ratio:4/3;overflow:hidden;background:#eee}
-.eqe img{width:100%;height:100%;object-fit:cover}
-.eqe p{font-size:13.5px;font-weight:700;padding:12px 8px}
+/* Reveal */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
 
-/* ───────── Global band ───────── */
-.global{background:var(--dark);color:#fff;overflow:hidden}
-.gl-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
-.gl-grid .sec-tag{color:#ff6b72}.gl-grid .sec-tag::before{background:#ff6b72}
-.gl-grid h2{font-size:clamp(26px,3.6vw,40px);font-weight:800;letter-spacing:-.025em;line-height:1.3;margin-top:14px}
-.gl-grid p{color:rgba(255,255,255,.72);margin-top:18px;font-size:16.5px}
-.langs{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
-.langs span{border:1px solid rgba(255,255,255,.25);padding:9px 18px;border-radius:100px;font-weight:700;font-size:14px;background:rgba(255,255,255,.05)}
-.gl-imgs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.gl-imgs img{width:100%;border-radius:14px;object-fit:cover}
-.gl-imgs img:first-child{grid-row:span 2;height:100%}
-.gl-imgs img:nth-child(2),.gl-imgs img:nth-child(3){aspect-ratio:4/3}
-
-/* ───────── Strengths ───────── */
-.str-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.str{padding:34px 28px;border:1px solid var(--line);border-radius:20px;transition:.25s;background:#fff;position:relative;overflow:hidden}
-.str::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:.3s}
-.str:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(20,19,18,.08)}
-.str:hover::before{transform:none}
-.str .n{font-size:14px;color:var(--red);font-weight:800;letter-spacing:.14em}
-.str h4{font-size:19px;font-weight:800;margin-top:12px;letter-spacing:-.01em}
-.str p{color:var(--gray);font-size:14.5px;font-weight:400;margin-top:10px;line-height:1.7}
-
-/* ───────── CTA ───────── */
-.cta{background:linear-gradient(120deg,var(--red) 0%,#e03a44 60%,var(--red-deep) 100%);color:#fff;text-align:center;position:relative;overflow:hidden}
-.cta::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:rgba(255,255,255,.08);top:-260px;right:-140px}
-.cta::after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:rgba(0,0,0,.08);bottom:-200px;left:-100px}
-.cta .wrap{position:relative;z-index:1}
-.cta h2{font-size:clamp(28px,4.2vw,44px);font-weight:800;letter-spacing:-.03em}
-.cta p{margin-top:16px;color:rgba(255,255,255,.94);font-weight:400;font-size:17px}
-.cta .row{display:flex;gap:12px;justify-content:center;margin-top:34px;flex-wrap:wrap}
-.cta .btn-white{background:#fff;color:var(--red)}
-.cta .btn-white:hover{background:var(--dark);color:#fff}
-.cta .btn-line{border-color:rgba(255,255,255,.55);color:#fff}
-.cta .btn-line:hover{background:rgba(255,255,255,.14)}
-
-/* ───────── Location ───────── */
-.loc-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:start}
-.loc-info .row{display:flex;gap:18px;padding:17px 0;border-bottom:1px solid var(--line)}
-.loc-info dt{width:76px;flex:none;font-weight:800;color:var(--red);font-size:14px;letter-spacing:.04em}
-.loc-info dd{font-size:15.5px;color:var(--ink-2);font-weight:500}
-.loc-photos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.loc-photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
-.loc-photos img.tall{grid-row:span 2;aspect-ratio:auto;height:100%}
-
-/* ───────── Footer ───────── */
-footer{background:var(--dark);color:rgba(255,255,255,.62);padding:70px 0 40px;font-size:14.5px;font-weight:400}
-.foot-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:44px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.09)}
-.foot-logo{height:38px;width:auto}
-.foot-info b{color:#fff;font-weight:700}
-.foot-info{line-height:2}
-.foot-bottom{padding-top:26px;font-size:12.5px;color:rgba(255,255,255,.38);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-
-/* back to top */
-.top-btn{position:fixed;right:22px;bottom:22px;z-index:150;width:50px;height:50px;border-radius:50%;background:var(--ink);color:#fff;font-size:19px;box-shadow:0 12px 28px rgba(0,0,0,.24);opacity:0;visibility:hidden;transition:.3s;display:flex;align-items:center;justify-content:center}
-.top-btn.on{opacity:1;visibility:visible}
-.top-btn:hover{background:var(--red)}
-
-/* reveal */
-.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.3,1)}
-.reveal.in{opacity:1;transform:none}
-
-/* ───────── Responsive ───────── */
-@media(max-width:1020px){
-  .gal{grid-template-columns:repeat(3,1fr)}
-  .eq-main{grid-template-columns:1fr}
-  .eq-etc{grid-template-columns:repeat(3,1fr)}
-  .profile{grid-template-columns:repeat(3,1fr)}
-  .str-grid{grid-template-columns:repeat(2,1fr)}
-  .about-grid,.gl-grid,.loc-grid,.biz-grid{grid-template-columns:1fr;gap:48px}
-  .about-imgs .float{right:0;bottom:-26px}
-}
-@media(max-width:680px){
-  section{padding:80px 0}
-  .menu,.nav-tel{display:none}
+/* ── Responsive ── */
+@media (max-width:1080px){
+  .nav{display:none}
   .burger{display:block}
-  .nav{height:66px}
-  .logo img{height:38px}
-  .hero-inner{padding:120px 0 76px}
-  .hero-meta{gap:20px}
-  .hm{min-width:calc(50% - 10px)}
-  .gal{grid-template-columns:repeat(2,1fr);gap:10px}
-  .eqc{grid-template-columns:1fr}
-  .eqc .im{min-height:0;aspect-ratio:16/9}
-  .eq-etc{grid-template-columns:repeat(2,1fr)}
-  .profile{grid-template-columns:repeat(2,1fr);gap:10px}
-  .str-grid{grid-template-columns:1fr}
-  .counters{grid-template-columns:repeat(2,1fr)}
-  .timeline{padding-left:24px}
-  .biz{min-height:400px;padding:28px}
-  .lb .pv,.lb .nx{display:none}
-  .dots{left:24px;right:auto}
+  .hdr-cta{display:none}
+  .about-grid,.biz,.ct-grid{grid-template-columns:1fr;gap:40px}
+  .biz.flip .biz-ph{order:0}
+  .biz+.biz{margin-top:88px}
+  .gal{grid-template-columns:repeat(3,1fr)}
+  .eq-grid{grid-template-columns:1fr}
+  .etc{grid-template-columns:repeat(3,1fr)}
+  .hist{grid-template-columns:1fr;gap:40px}
+  .hist-l{position:static}
+  .tblock{grid-template-columns:repeat(2,1fr)}
+  .tb-logo{grid-row:auto;grid-column:span 2;flex-direction:row;align-items:center;border-top:0}
+  .tblock > .tb:nth-child(n){border-top:1px solid var(--ink)}
+  .tblock > .tb.tb-logo{border-top:0}
+  .tblock > .tb:nth-child(2n){border-left:0}
+  .tb.wide,.tblock > .tb:last-child{grid-column:span 2;border-left:0}
 }
-@media(prefers-reduced-motion:reduce){
+@media (max-width:640px){
+  :root{--pad:20px;--hdr:64px}
+  .brand,.brand img{height:34px}
+  .sec{padding:88px 0}
+  .hero-in{padding-bottom:40px}
+  .hero-row{margin-top:28px}
+  .btn{height:50px;padding:0 20px;flex:1}
+  .btns{width:100%}
+  .ctr{width:100%;justify-content:space-between}
+  .head{margin-bottom:36px}
+  .tabs{width:100%}
+  .tab{flex:1;padding:0 8px}
+  .gal{grid-template-columns:1fr 1fr;gap:24px 12px}
+  .g figcaption{font-size:13.5px;flex-direction:column;gap:2px}
+  .eq{grid-template-columns:1fr}
+  .eq .ph{aspect-ratio:16/10}
+  .eq-b{padding:22px 20px 18px}
+  .etc{grid-template-columns:1fr 1fr}
+  .figs{grid-template-columns:1fr 1fr}
+  .fig:nth-child(even){padding-left:16px}
+  .tb{padding:12px 14px 14px}
+  .tb .k span:last-child{display:none}
+  .tb .v{font-size:15px}
+  .eyebrow .loc{display:none}
+  .yr{grid-template-columns:1fr;gap:10px;padding:24px 0}
+  .yr h3{font-size:24px}
+  .ct-list div{grid-template-columns:72px 1fr}
+  .lb .pv,.lb .nx{display:none}
+  footer .wrap{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
-  .reveal{opacity:1;transform:none}
-  .slide{transition:none}
+  .js .rv{opacity:1;transform:none}
+  .slide img{transform:none}
 }
 </style>
+<script>document.documentElement.className='js';</script>
 </head>
 <body>
 
-<!-- ══════════ Header ══════════ -->
-<header id="hdr">
-  <div class="wrap nav">
-    <a href="#top" class="logo"><img src="img/logo.png" alt="STRON 스트론"></a>
-    <ul class="menu" id="deskmenu">
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="STRON 스트론 홈">
+      <img class="on-dark" src="img/logo_white.png" alt="STRON 스트론">
+      <img class="on-light" src="img/logo.png" alt="" aria-hidden="true">
+    </a>
+    <ul class="nav" id="nav">
       <li><a href="#about">회사소개</a></li>
-      <li><a href="#history">연혁</a></li>
       <li><a href="#business">사업분야</a></li>
       <li><a href="#products">생산제품</a></li>
-      <li><a href="#equip">설비현황</a></li>
-      <li><a href="#location">오시는 길</a></li>
+      <li><a href="#equipment">설비현황</a></li>
+      <li><a href="#history">연혁</a></li>
+      <li><a href="#contact">오시는 길</a></li>
     </ul>
-    <div class="nav-right">
-      <div class="nav-tel"><b>053-287-0002</b><span>MON–FRI 09:00–18:00</span></div>
-      <button class="burger" id="burger" aria-label="메뉴"><span></span><span></span><span></span></button>
-    </div>
+    <a href="#contact" class="hdr-cta">견적 문의</a>
+    <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i><i></i></button>
   </div>
 </header>
 
-<!-- Mobile menu -->
-<nav class="m-menu" id="mmenu">
-  <a href="#about"><em>01</em>회사소개</a>
-  <a href="#history"><em>02</em>연혁</a>
-  <a href="#business"><em>03</em>사업분야</a>
-  <a href="#products"><em>04</em>생산제품</a>
-  <a href="#equip"><em>05</em>설비현황</a>
-  <a href="#location"><em>06</em>오시는 길</a>
-  <div class="m-tel">견적 · 상담 문의<b>053-287-0002</b></div>
+<nav class="mnav" id="mnav" aria-label="모바일 메뉴">
+  <a href="#about">회사소개</a>
+  <a href="#business">사업분야</a>
+  <a href="#products">생산제품</a>
+  <a href="#equipment">설비현황</a>
+  <a href="#history">연혁</a>
+  <a href="#contact">오시는 길</a>
+  <div class="m-foot"><small>견적 · 상담 문의</small><a href="tel:0532870002">053-287-0002</a></div>
 </nav>
 
-<!-- ══════════ Hero ══════════ -->
-<section class="hero" id="top">
-  <div class="slides" id="slides"><!-- data.js --></div>
-  <div class="wrap hero-inner">
-    <span class="badge"><i></i>AUTOMOTIVE PRESS DIE &amp; LASER</span>
-    <h1>정상(定常)으로<br><em>정상(頂上)</em>으로!</h1>
-    <div class="sub-en">All car manufacturing begins with me</div>
-    <p class="lead">자동차 Body·Chassis 프레스 금형과 파이버 레이저 절단·절곡 기술로<br>모든 차 제작의 시작을 함께하는 기업, 스트론입니다.</p>
-    <div class="hero-actions">
-      <a href="#business" class="btn btn-red">사업분야 보기 <span class="ar">→</span></a>
-      <a href="#cta" class="btn btn-glass">견적 문의하기</a>
-    </div>
-    <div class="hero-meta">
-      <div class="hm"><b>2016</b><span>설립 연도</span></div>
-      <div class="hm"><b>1180<small style="font-size:.55em">MPa</small></b><span>고장력 강판 금형</span></div>
-      <div class="hm"><b>3000×1500</b><span>레이저 가공 사이즈</span></div>
-      <div class="hm"><b>4개국</b><span>글로벌 업무 지원</span></div>
+<main>
+<!-- ═════ HERO ═════ -->
+<section class="hero" id="top" aria-label="메인">
+  <div id="slides"></div>
+  <div class="hero-in">
+    <div class="wrap">
+      <p class="eyebrow mono">PRESS DIE &amp; LASER CUTTING<span class="loc">&nbsp;— DAEGU, KOREA</span></p>
+      <h1>정상(定常)으로<br>정상(<span class="r">頂上</span>)으로.</h1>
+      <p class="lead">자동차 차체·섀시 프레스 금형과 파이버 레이저 절단·절곡을 설계부터 T/O까지 한 공장에서 해결합니다.</p>
+      <div class="hero-row">
+        <div class="btns">
+          <a href="#contact" class="btn btn-red">견적 문의 <span class="ar">→</span></a>
+          <a href="#business" class="btn btn-glass">사업분야 보기</a>
+        </div>
+        <div class="ctr mono" aria-hidden="true"><span id="ctrNum">01 / 01</span><div class="bars" id="bars"></div></div>
+      </div>
     </div>
   </div>
-  <div class="dots" id="dots"></div>
 </section>
 
-<!-- marquee -->
-<div class="marquee" aria-hidden="true">
-  <div class="mq-track" id="mq">
-    <span>PRESS DIE <em>·</em> LASER CUTTING <em>·</em> BENDING <em>·</em> 1180MPa HIGH-TENSILE <em>·</em> BODY &amp; CHASSIS <em>·</em> MADE IN DAEGU <em>·</em>&nbsp;</span>
-  </div>
-</div>
-
-<!-- ══════════ About ══════════ -->
-<section class="about" id="about">
+<!-- ═════ ABOUT ═════ -->
+<section class="sec" id="about">
   <div class="wrap">
+    <p class="lbl rv">About STRON</p>
+    <p class="state rv">스트론은 자동차 Body·Chassis 패널용 프레스 금형과 레이저 절단·절곡을 한 곳에서 수행하는 제조 기업입니다. <em>모든 차 제작의 시작을 함께한다는 마음으로, 한결같은 품질을 지켜갑니다.</em></p>
+
     <div class="about-grid">
-      <div class="about-imgs reveal">
-        <div class="main"><img src="img/front.jpg" alt="스트론 사옥 전경" loading="lazy"></div>
-        <div class="float"><img src="img/workers.jpg" alt="스트론 작업 현장" loading="lazy"></div>
-      </div>
-      <div class="about-text reveal">
-        <span class="sec-tag">About STRON</span>
-        <h2>모든 차 제작의 시작은<br><b>나와 함께 한다</b>는<br>마음가짐으로.</h2>
-        <p>스트론은 자동차 Body 및 Chassis 패널 전문 프레스 금형 기업입니다. 특히 <b>1180MPa급 고장력 강판용 금형</b>을 생산해 고객에게 납품하고 있으며, 레이저 사업부는 <b>자체 개발한 Fiber 레이저 가공기</b>로 3000×1500 사이즈 소재를 SS부터 SUS, 알루미늄까지 절단·절곡·사상합니다.</p>
-        <p>매년 국내외 박람회와 기술 세미나에 참여하며 새로운 기술을 접목하고, 끊임없는 경영혁신으로 믿음과 신뢰를 드리는 기업이 되겠습니다.</p>
-        <div class="counters">
-          <div class="cnt"><b data-count="2016" data-plain="1">0</b><span>설립 연도</span></div>
-          <div class="cnt"><b data-count="1640" data-suffix="㎡">0</b><span>대지 면적</span></div>
-          <div class="cnt"><b data-count="2">0</b><span>전문 사업부</span></div>
-          <div class="cnt"><b data-count="27" data-suffix="+">0</b><span>생산 품목</span></div>
+      <div class="ph about-ph rv"><img id="aboutImg" src="img/FACTORY.jpg" alt="대구 성서산업단지 스트론 공장" loading="lazy"></div>
+      <div class="about-txt rv">
+        <p>2016년 대구에서 출발한 스트론은 1,180MPa급 고장력 강판용 금형을 설계·제작해 납품하고 있습니다. 레이저 사업부는 자체 개발한 Fiber 레이저 가공기로 SS·SUS·알루미늄 소재를 절단·절곡·사상합니다.</p>
+        <p>한국어·영어·일본어·중국어 업무가 가능해 해외 고객과도 직접 소통하며, 매년 국내외 전시회와 기술 세미나에서 새로운 공법을 현장에 적용합니다.</p>
+        <div class="figs">
+          <div class="fig"><b>1,180<small>MPa</small></b><span>고장력 강판 금형 대응</span></div>
+          <div class="fig"><b>3,000×1,500<small>mm</small></b><span>레이저 가공 테이블</span></div>
+          <div class="fig"><b>12<small>t</small></b><span>SS 절단 가공 두께</span></div>
+          <div class="fig"><b>4<small>개 언어</small></b><span>해외 업무 직접 대응</span></div>
         </div>
       </div>
     </div>
-    <div class="profile reveal">
-      <div class="pf"><div class="k">회사명</div><div class="v">스트론 (STRON)</div></div>
-      <div class="pf"><div class="k">대표</div><div class="v">박준석</div></div>
-      <div class="pf"><div class="k">업종</div><div class="v">프레스 금형<small>레이저 절단·절곡</small></div></div>
-      <div class="pf"><div class="k">창립일</div><div class="v">2016. 09. 09</div></div>
-      <div class="pf"><div class="k">대지</div><div class="v">1,640㎡<small>약 496평</small></div></div>
-      <div class="pf"><div class="k">위치</div><div class="v">대구 달서구<small>성서 2차 산업단지</small></div></div>
+
+    <div class="rv">
+      <div class="tblock" role="table" aria-label="회사 개요">
+        <div class="tb tb-logo"><img src="img/logo.png" alt="STRON"><span class="mono">DWG. COMPANY PROFILE<br>REV. 2026</span></div>
+        <div class="tb"><div class="k"><span>Company</span><span>회사명</span></div><div class="v">스트론 (STRON)</div></div>
+        <div class="tb"><div class="k"><span>CEO</span><span>대표</span></div><div class="v">박준석</div></div>
+        <div class="tb"><div class="k"><span>Est.</span><span>설립</span></div><div class="v num">2016. 09. 09</div></div>
+        <div class="tb"><div class="k"><span>Business</span><span>업종</span></div><div class="v">프레스 금형<small>레이저 절단 · 절곡</small></div></div>
+        <div class="tb"><div class="k"><span>Site</span><span>사업장</span></div><div class="v num">1,640㎡<small>약 496평</small></div></div>
+        <div class="tb"><div class="k"><span>Location</span><span>소재지</span></div><div class="v">대구 달서구<small>성서 2차 산업단지</small></div></div>
+        <div class="tb wide"><div class="k"><span>Certification</span><span>인증</span></div><div class="v">벤처기업 · 기업부설연구소 · 소재부품전문기업 · 조달청 등록</div></div>
+        <div class="tb"><div class="k"><span>Patent</span><span>특허</span></div><div class="v num">2건<small>제10-1388006호 · 제10-2144287호</small></div></div>
+      </div>
+      <div class="tb-note"><span>STRON CO.</span><span>SCALE 1:1</span></div>
     </div>
   </div>
 </section>
 
-<!-- ══════════ History (data.js에서 자동 생성) ══════════ -->
-<section id="history">
+<!-- ═════ BUSINESS ═════ -->
+<section class="sec mist" id="business">
   <div class="wrap">
-    <div class="sec-head center reveal">
-      <span class="sec-tag">History</span>
-      <h2 class="sec-title">스트론의 성장 발자취</h2>
-      <p class="sec-desc">설립 이후 자체 레이저 가공기 개발, 특허 획득, 기업부설연구소 설립까지 — 꾸준히 기술 역량을 키워왔습니다.</p>
+    <div class="head rv">
+      <div><p class="lbl">Business</p><h2 class="h2">금형과 레이저,<br>두 개의 전문 사업부</h2></div>
+      <p class="sub">설계부터 가공·조립·T/O까지, 자동차 부품 제조의 핵심 공정을 직접 수행합니다.</p>
     </div>
-    <div class="timeline reveal" id="timeline"><!-- data.js --></div>
-  </div>
-</section>
 
-<!-- ══════════ Business ══════════ -->
-<section class="about" id="business" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-tag">Business</span>
-      <h2 class="sec-title">두 개의 전문 사업부</h2>
-      <p class="sec-desc">프레스 금형 설계·제작부터 파이버 레이저 정밀 절단·절곡까지, 자동차 부품 제조의 핵심 공정을 직접 수행합니다.</p>
-    </div>
-    <div class="biz-grid">
-      <a href="#products" class="biz reveal" data-cat="mold">
-        <img class="bg" id="biz-mold-img" src="img/hero.jpg" alt="프레스 금형" loading="lazy">
-        <div class="no">01 — PRESS DIE</div>
+    <article class="biz rv">
+      <div class="ph biz-ph"><img id="bizMold" src="img/hero.jpg" alt="스트론 프레스 금형" loading="lazy"></div>
+      <div>
+        <p class="k">01 · PRESS DIE</p>
         <h3>금형사업부</h3>
-        <p>자동차 Body·Chassis 패널 금형 전문 생산. 1180MPa급 고장력 강판용 금형을 설계부터 T/O까지 일괄 제작합니다.</p>
-        <div class="tags"><span>DOOR INR</span><span>SIDE SILL</span><span>WHEEL HOUSE</span><span>HOOD INR</span><span>TORSION BEAM</span></div>
-      </a>
-      <a href="#products" class="biz reveal" data-cat="laser">
-        <img class="bg" id="biz-laser-img" src="img/laser3.jpg" alt="레이저 절단·절곡" loading="lazy">
-        <div class="no">02 — LASER CUTTING &amp; BENDING</div>
-        <h3>레이저사업부</h3>
-        <p>자체 개발 Fiber 레이저 가공기 보유. 3000×1500 소재를 SS·SUS·AL까지 절단·절곡·사상 일괄 가공합니다.</p>
-        <div class="tags"><span>절단</span><span>절곡</span><span>사상</span><span>SS</span><span>SUS</span><span>AL</span></div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════ Products gallery (data.js에서 자동 생성) ══════════ -->
-<section class="prod" id="products">
-  <div class="wrap">
-    <div class="sec-head reveal" style="margin-bottom:0">
-      <span class="sec-tag">Products</span>
-      <h2 class="sec-title">생산 제품</h2>
-      <p class="sec-desc">실제 스트론이 생산한 프레스 금형과 레이저 절단·절곡품입니다. 사진을 누르면 크게 볼 수 있습니다.</p>
-    </div>
-    <div class="tabs reveal" id="tabs">
-      <button class="tab on" data-f="all">전체</button>
-      <button class="tab" data-f="mold">프레스 금형</button>
-      <button class="tab" data-f="laser">레이저 절단·절곡</button>
-    </div>
-    <div class="gal reveal" id="gal"><!-- data.js --></div>
-  </div>
-</section>
-
-<!-- ══════════ Equipment (data.js에서 자동 생성) ══════════ -->
-<section class="equip" id="equip">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-tag">Equipment</span>
-      <h2 class="sec-title">보유 설비</h2>
-      <p class="sec-desc">고속 MCT와 자체 개발 Fiber 레이저를 포함한 핵심 가공 설비를 직접 운영하며, 3차원 측정기로 품질을 검증합니다.</p>
-    </div>
-    <div class="eq-main reveal" id="eqmain"><!-- data.js --></div>
-    <div class="eq-etc reveal" id="eqetc"><!-- data.js --></div>
-  </div>
-</section>
-
-<!-- ══════════ Global ══════════ -->
-<section class="global">
-  <div class="wrap gl-grid">
-    <div class="reveal">
-      <span class="sec-tag">Global</span>
-      <h2>4개 언어권 업무 지원,<br>수출 중심의 글로벌 파트너</h2>
-      <p>영어·일본어·중국어권 업무가 모두 가능해 해외 고객과의 협업이 원활합니다. 대표 이하 임직원이 매년 국내외 박람회와 기술 세미나에 참가하며 최신 기술 트렌드를 현장에 접목하고 있습니다.</p>
-      <div class="langs"><span>한국어</span><span>English</span><span>日本語</span><span>中文</span></div>
-    </div>
-    <div class="gl-imgs reveal">
-      <img src="img/booth.jpg" alt="금속산업대전 스트론 부스" loading="lazy">
-      <img src="img/workers.jpg" alt="기술 협의" loading="lazy">
-      <img src="img/interior.jpg" alt="공장 내부" loading="lazy">
-    </div>
-  </div>
-</section>
-
-<!-- ══════════ Strengths ══════════ -->
-<section id="strengths">
-  <div class="wrap">
-    <div class="sec-head center reveal">
-      <span class="sec-tag">Why STRON</span>
-      <h2 class="sec-title">스트론의 핵심 강점</h2>
-    </div>
-    <div class="str-grid">
-      <div class="str reveal"><div class="n">01</div><h4>넓은 영업 범위</h4><p>한·중·일·영어권 업무가 모두 가능해 수출 위주 영업을 진행합니다.</p></div>
-      <div class="str reveal"><div class="n">02</div><h4>대물 생산 역량</h4><p>대물 프레스 금형과 SS·SUS·AL 소재 절단·절곡을 안정적으로 소화합니다.</p></div>
-      <div class="str reveal"><div class="n">03</div><h4>일괄 제작 범위</h4><p>단품목 발주부터 설계·CAE·조립·기계가공·T/O까지 원스톱 대응합니다.</p></div>
-      <div class="str reveal"><div class="n">04</div><h4>합리적 단가</h4><p>지역 내 무료배송, 소재 단가 오픈 시스템으로 투명하게 운영합니다.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════ CTA ══════════ -->
-<section class="cta" id="cta">
-  <div class="wrap reveal">
-    <h2>프로젝트를 함께 시작해 볼까요?</h2>
-    <p>금형 제작, 레이저 절단·절곡 견적과 상담을 도와드립니다. 담당자가 신속히 연락드리겠습니다.</p>
-    <div class="row">
-      <a href="tel:0532870002" class="btn btn-white">☎ 053-287-0002</a>
-      <a href="mailto:stronkorea@stronkorea.com" class="btn btn-line">stronkorea@stronkorea.com</a>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════ Location ══════════ -->
-<section id="location">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-tag">Location</span>
-      <h2 class="sec-title">오시는 길</h2>
-    </div>
-    <div class="loc-grid">
-      <div class="loc-info reveal">
-        <dl>
-          <div class="row"><dt>주소</dt><dd>대구광역시 달서구 성서서로15길 17<br>(성서 2차 산업단지)</dd></div>
-          <div class="row"><dt>대표전화</dt><dd>053-287-0002</dd></div>
-          <div class="row"><dt>팩스</dt><dd>053-287-0032</dd></div>
-          <div class="row"><dt>이메일</dt><dd>stronkorea@stronkorea.com</dd></div>
-          <div class="row"><dt>웹사이트</dt><dd>www.stronkorea.com</dd></div>
+        <p>자동차 Body·Chassis 패널용 프레스 금형을 전문으로 생산합니다. 단품목 발주부터 설계·CAE·조립·기계가공·T/O까지 일괄 대응합니다.</p>
+        <dl class="spec">
+          <div><dt>대상</dt><dd>자동차 Body · Chassis 패널</dd></div>
+          <div><dt>소재</dt><dd>1,180MPa급 고장력 강판</dd></div>
+          <div><dt>공정</dt><dd>설계 · CAE · 가공 · 조립 · T/O</dd></div>
+          <div><dt>주요 품목</dt><dd>DOOR INR · SIDE SILL · WHEEL HOUSE · HOOD INR</dd></div>
         </dl>
-        <a class="btn btn-red" style="margin-top:26px" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%8B%AC%EC%84%9C%EA%B5%AC%20%EC%84%B1%EC%84%9C%EC%84%9C%EB%A1%9C15%EA%B8%B8%2017">네이버 지도에서 보기 <span class="ar">→</span></a>
+        <a href="#products" class="more" data-go="mold">금형 제품 보기 <span class="ar">→</span></a>
       </div>
-      <div class="loc-photos reveal">
-        <img class="tall" src="img/sign.jpg" alt="스트론 사옥" loading="lazy">
-        <img src="img/front2.jpg" alt="스트론 전경" loading="lazy">
-        <iframe src="https://www.google.com/maps?q=%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%8B%AC%EC%84%9C%EA%B5%AC%20%EC%84%B1%EC%84%9C%EC%84%9C%EB%A1%9C15%EA%B8%B8%2017&hl=ko&output=embed" style="width:100%;aspect-ratio:4/3;border:0;border-radius:14px" loading="lazy" title="스트론 위치 지도"></iframe>
+    </article>
+
+    <article class="biz flip rv">
+      <div class="ph biz-ph"><img id="bizLaser" src="img/laser3.jpg" alt="스트론 Fiber 레이저 가공기" loading="lazy"></div>
+      <div>
+        <p class="k">02 · LASER CUTTING &amp; BENDING</p>
+        <h3>레이저사업부</h3>
+        <p>자체 개발한 Fiber 레이저 가공기(STRON-L3015)로 대형 판재를 절단하고, 절곡과 사상까지 이어서 처리합니다.</p>
+        <dl class="spec">
+          <div><dt>장비</dt><dd>STRON-L3015 Fiber 레이저 (자체 개발)</dd></div>
+          <div><dt>가공 사이즈</dt><dd class="num">3,000 × 1,500mm</dd></div>
+          <div><dt>소재</dt><dd>SS · SUS · AL</dd></div>
+          <div><dt>공정</dt><dd>절단 · 절곡 · 사상</dd></div>
+        </dl>
+        <a href="#products" class="more" data-go="laser">레이저 제품 보기 <span class="ar">→</span></a>
       </div>
-    </div>
+    </article>
   </div>
 </section>
 
-<!-- ══════════ Footer ══════════ -->
+<!-- ═════ PRODUCTS ═════ -->
+<section class="sec" id="products">
+  <div class="wrap">
+    <div class="head rv">
+      <div><p class="lbl">Products</p><h2 class="h2">생산 제품</h2></div>
+      <div class="tabs" id="tabs" role="tablist">
+        <button class="tab on" data-f="all" role="tab">전체<span class="c" data-n="all"></span></button>
+        <button class="tab" data-f="mold" role="tab">프레스 금형<span class="c" data-n="mold"></span></button>
+        <button class="tab" data-f="laser" role="tab">레이저 가공품<span class="c" data-n="laser"></span></button>
+      </div>
+    </div>
+    <div class="gal" id="gal"></div>
+    <div class="gal-more"><button class="btn btn-line" id="galMore" hidden></button></div>
+  </div>
+</section>
+
+<!-- ═════ EQUIPMENT ═════ -->
+<section class="sec mist" id="equipment">
+  <div class="wrap">
+    <div class="head rv">
+      <div><p class="lbl">Equipment</p><h2 class="h2">보유 설비</h2></div>
+      <p class="sub">대형 MCT와 자체 개발 레이저 가공기를 직접 운영하고, 3차원 측정기로 품질을 확인합니다.</p>
+    </div>
+    <div class="eq-grid" id="eqMain"></div>
+    <p class="etc-h rv">보조 설비</p>
+    <div class="etc rv" id="eqEtc"></div>
+  </div>
+</section>
+
+<!-- ═════ HISTORY ═════ -->
+<section class="sec" id="history">
+  <div class="wrap hist">
+    <div class="hist-l rv">
+      <p class="lbl">History</p>
+      <h2 class="h2">연혁</h2>
+      <p class="sub">2016년 설립 이후 자체 레이저 가공기 개발, 특허 등록, 기업부설연구소 설립까지 기술 역량을 쌓아왔습니다.</p>
+    </div>
+    <div id="hist" class="rv"></div>
+  </div>
+</section>
+
+<!-- ═════ CONTACT ═════ -->
+<section class="sec contact" id="contact">
+  <div class="wrap ct-grid">
+    <div class="rv">
+      <p class="lbl">Contact</p>
+      <h2 class="h2">견적 · 상담 문의</h2>
+      <p class="sub">금형 제작, 레이저 절단·절곡 모두 도면이나 사양을 보내주시면 검토 후 연락드립니다.</p>
+      <a class="tel" href="tel:0532870002">053-287-0002</a>
+      <dl class="ct-list">
+        <div><dt>EMAIL</dt><dd><a href="mailto:stronkorea@stronkorea.com">stronkorea@stronkorea.com</a></dd></div>
+        <div><dt>FAX</dt><dd>053-287-0032</dd></div>
+        <div><dt>ADDRESS</dt><dd>대구광역시 달서구 성서서로15길 17<br>(성서 2차 산업단지)</dd></div>
+      </dl>
+      <div class="btns">
+        <a class="btn btn-red" href="mailto:stronkorea@stronkorea.com">도면 보내기 <span class="ar">→</span></a>
+        <a class="btn btn-line" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%8B%AC%EC%84%9C%EA%B5%AC%20%EC%84%B1%EC%84%9C%EC%84%9C%EB%A1%9C15%EA%B8%B8%2017">네이버 지도</a>
+      </div>
+    </div>
+    <div class="map rv">
+      <iframe title="스트론 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%8B%AC%EC%84%9C%EA%B5%AC%20%EC%84%B1%EC%84%9C%EC%84%9C%EB%A1%9C15%EA%B8%B8%2017&hl=ko&z=16&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
 <footer>
   <div class="wrap">
-    <div class="foot-top">
-      <div>
-        <img class="foot-logo" src="img/logo_white.png" alt="STRON 스트론">
-        <p style="margin-top:16px;max-width:340px">정상(定常)으로 정상(頂上)으로.<br>All car manufacturing begins with me.</p>
-      </div>
-      <div class="foot-info">
-        <b>스트론 (STRON)</b> &nbsp;|&nbsp; 대표 박준석<br>
-        대구광역시 달서구 성서서로15길 17<br>
-        TEL 053-287-0002 &nbsp;·&nbsp; FAX 053-287-0032<br>
-        stronkorea@stronkorea.com
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <span>© 2026 STRON. All rights reserved.</span>
-      <span>PRESS DIE · LASER CUTTING &amp; BENDING</span>
-    </div>
+    <img src="img/logo_white.png" alt="STRON 스트론">
+    <p class="inf"><span class="nw">스트론(STRON) · 대표 박준석</span> · <span class="nw">대구광역시 달서구 성서서로15길 17</span> · <span class="nw">TEL 053-287-0002</span> · <span class="nw">FAX 053-287-0032</span><br>© <span id="yr">2026</span> STRON. All rights reserved.</p>
   </div>
 </footer>
 
-<button class="top-btn" id="topbtn" aria-label="맨 위로">↑</button>
-
-<!-- Lightbox -->
-<div class="lb" id="lb">
-  <button class="x" id="lbx">✕</button>
-  <button class="pv" id="lbpv">‹</button>
-  <img id="lbimg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
-  <button class="nx" id="lbnx">›</button>
-  <div class="lb-cap" id="lbcap"></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="제품 사진 크게 보기">
+  <button class="x" id="lbX" aria-label="닫기">✕</button>
+  <button class="pv" id="lbP" aria-label="이전">‹</button>
+  <img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+  <button class="nx" id="lbN" aria-label="다음">›</button>
+  <p class="cap" id="lbCap"></p>
 </div>
 
 <script src="data.js"></script>
 <script>
-/* ── 데이터 렌더링 (data.js → 화면) ─────────────────── */
 (function(){
-  var DEFAULT_HERO = [
-    { img: "img/spark.jpg", alt: "레이저 절단 작업" },
-    { img: "img/hero.jpg", alt: "프레스 금형" },
-    { img: "img/factory-front.jpg", alt: "스트론 공장 전경" }
-  ];
-  var DEFAULT_BIZ = [
-    { key: "mold", img: "img/hero.jpg" },
-    { key: "laser", img: "img/laser3.jpg" }
-  ];
+  var D = (typeof SITE_DATA !== 'undefined' && SITE_DATA) ? SITE_DATA : {};
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function safe(name, fn){ try{ fn(); }catch(e){ console.error('[data.js: '+name+']', e); } }
+  function list(key, fallback){ return (D[key] && D[key].length) ? D[key] : (fallback||[]); }
+  function catOf(c){ c=String(c||'').toLowerCase(); return (c.indexOf('laser')>-1 || c.indexOf('panel')>-1) ? 'laser' : 'mold'; }
+  var CAT_LABEL = { mold:'Press Die', laser:'Laser' };
+  $('yr').textContent = new Date().getFullYear();
 
-  function safe(name, fn){
-    try{ fn(); }
-    catch(e){ console.error('[data.js 렌더링 오류: '+name+']', e); }
-  }
-
-  // 메인화면 배경 사진
+  /* ── 메인 슬라이드 ── */
   safe('heroSlides', function(){
-    var list = (SITE_DATA.heroSlides && SITE_DATA.heroSlides.length) ? SITE_DATA.heroSlides : DEFAULT_HERO;
-    var sl = document.getElementById('slides');
-    sl.innerHTML = list.map(function(s,i){
-      return '<div class="slide'+(i===0?' on':'')+'"><img src="'+s.img+'" alt="'+(s.alt||'')+'"'+(i===0?'':' loading="lazy"')+'></div>';
+    var s = list('heroSlides', [{img:'img/DJI_0030.jpg',alt:'스트론'}]);
+    $('slides').innerHTML = s.map(function(x,i){
+      return '<div class="slide'+(i?'':' on')+'"><img src="'+esc(x.img)+'" alt="'+esc(x.alt)+'"'+(i?' loading="lazy"':' fetchpriority="high"')+'></div>';
     }).join('');
+    var slides = [].slice.call(document.querySelectorAll('.slide')), bars = $('bars'), num = $('ctrNum'), cur = 0, t, DUR = 6000;
+    function pad(n){ return (n<10?'0':'')+n; }
+    slides.forEach(function(_,i){
+      var b = document.createElement('button'); b.innerHTML = '<span></span>'; b.setAttribute('aria-label',(i+1)+'번째 사진');
+      b.onclick = function(){ go(i); }; bars.appendChild(b);
+    });
+    function go(i){
+      slides[cur].classList.remove('on');
+      cur = i; slides[cur].classList.add('on');
+      [].forEach.call(bars.children, function(b,j){ b.classList.remove('on'); b.classList.toggle('done', j<cur); void b.offsetWidth; });
+      bars.children[cur].classList.add('on');
+      num.textContent = pad(cur+1)+' / '+pad(slides.length);
+      clearTimeout(t); if(slides.length>1) t = setTimeout(function(){ go((cur+1)%slides.length); }, DUR);
+    }
+    document.querySelector('.ctr').style.setProperty('--dur', DUR+'ms');
+    if(slides.length<2) document.querySelector('.ctr').style.visibility='hidden';
+    go(0);
   });
 
-  // 사업분야 카드 사진
+  /* ── 사진 (회사소개 / 사업분야) ── */
+  safe('photos', function(){ if(D.photos && D.photos.about) $('aboutImg').src = D.photos.about; });
   safe('business', function(){
-    var list = (SITE_DATA.business && SITE_DATA.business.length) ? SITE_DATA.business : DEFAULT_BIZ;
-    list.forEach(function(b){
-      var el = document.getElementById('biz-'+b.key+'-img');
-      if(el) el.src = b.img;
+    list('business').forEach(function(b){
+      var el = b.key==='laser' ? $('bizLaser') : (b.key==='mold' ? $('bizMold') : null);
+      if(el && b.img) el.src = b.img;
     });
   });
 
-  // 연혁
-  safe('history', function(){
-    var tl = document.getElementById('timeline');
-    tl.innerHTML = SITE_DATA.history.map(function(h){
-      return '<div class="tl"><div class="d">'+h.date+'</div><div class="t">'+h.text+'</div></div>';
-    }).join('');
-  });
-
-  // 주요 설비
-  safe('equipmentMain', function(){
-    var em = document.getElementById('eqmain');
-    em.innerHTML = SITE_DATA.equipmentMain.map(function(e){
-      var rows = e.specs.map(function(s){return '<tr><td>'+s[0]+'</td><td>'+s[1]+'</td></tr>';}).join('');
-      return '<div class="eqc"><div class="im"><img src="'+e.img+'" alt="'+e.name+'" loading="lazy"></div>'+
-        '<div class="bd"><h4>'+e.name+'</h4><div class="sub">'+e.sub+'</div><table>'+rows+'</table></div></div>';
-    }).join('');
-  });
-
-  // 보조 설비
-  safe('equipmentEtc', function(){
-    var ee = document.getElementById('eqetc');
-    ee.innerHTML = SITE_DATA.equipmentEtc.map(function(e){
-      return '<div class="eqe"><div class="im"><img src="'+e.img+'" alt="'+e.name+'" loading="lazy"></div><p>'+e.name+'</p></div>';
-    }).join('');
-  });
-
-  // 제품 갤러리
+  /* ── 제품 갤러리 ── */
+  var products = [], filter = 'all', expanded = false, PER = 8;
   safe('products', function(){
-    var gal = document.getElementById('gal');
-    gal.innerHTML = SITE_DATA.products.map(function(p,i){
-      return '<figure class="g-item" data-cat="'+p.cat+'" data-i="'+i+'">'+
-        '<img src="'+p.img+'" alt="'+p.name+'" loading="lazy"><figcaption class="cap">'+p.name+'</figcaption></figure>';
+    products = list('products').map(function(p){ return { img:p.img, name:p.name, cat:catOf(p.cat) }; });
+    ['all','mold','laser'].forEach(function(k){
+      var n = k==='all' ? products.length : products.filter(function(p){return p.cat===k;}).length;
+      var el = document.querySelector('[data-n="'+k+'"]'); if(el) el.textContent = n;
+    });
+    renderGal();
+  });
+  function view(){ return products.filter(function(p){ return filter==='all' || p.cat===filter; }); }
+  function renderGal(){
+    var v = view(), shown = expanded ? v : v.slice(0, PER);
+    $('gal').innerHTML = shown.map(function(p){
+      var i = products.indexOf(p);
+      return '<figure class="g" data-i="'+i+'" tabindex="0"><div class="ph"><img src="'+esc(p.img)+'" alt="'+esc(p.name)+'" loading="lazy"></div><figcaption>'+esc(p.name)+'<span>'+CAT_LABEL[p.cat]+'</span></figcaption></figure>';
+    }).join('');
+    var btn = $('galMore');
+    if(v.length > PER){ btn.hidden = false; btn.textContent = expanded ? '접기' : '더 보기 (+'+(v.length-PER)+')'; } else btn.hidden = true;
+  }
+  function setFilter(f){
+    filter = f; expanded = false;
+    [].forEach.call(document.querySelectorAll('.tab'), function(t){ t.classList.toggle('on', t.dataset.f===f); t.setAttribute('aria-selected', t.dataset.f===f); });
+    renderGal();
+  }
+  $('tabs').addEventListener('click', function(e){ var t = e.target.closest('.tab'); if(t) setFilter(t.dataset.f); });
+  $('galMore').addEventListener('click', function(){
+    expanded = !expanded; renderGal();
+    if(!expanded) $('products').scrollIntoView();
+  });
+  [].forEach.call(document.querySelectorAll('[data-go]'), function(a){
+    a.addEventListener('click', function(){ setFilter(a.dataset.go); });
+  });
+
+  /* ── 라이트박스 ── */
+  var lb = $('lb'), lbI = 0;
+  function lbOpen(i){ lbI = i; var p = products[i]; $('lbImg').src = p.img; $('lbImg').alt = p.name;
+    $('lbCap').innerHTML = esc(p.name)+'<span>'+CAT_LABEL[p.cat]+'</span>'; lb.classList.add('on'); document.body.style.overflow='hidden'; }
+  function lbClose(){ lb.classList.remove('on'); document.body.style.overflow=''; }
+  function lbMove(d){ var v = view().map(function(p){return products.indexOf(p);}); var k = v.indexOf(lbI); lbOpen(v[(k+d+v.length)%v.length]); }
+  $('gal').addEventListener('click', function(e){ var g = e.target.closest('.g'); if(g) lbOpen(+g.dataset.i); });
+  $('gal').addEventListener('keydown', function(e){ var g = e.target.closest('.g'); if(g && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); lbOpen(+g.dataset.i); } });
+  $('lbX').onclick = lbClose; $('lbP').onclick = function(){ lbMove(-1); }; $('lbN').onclick = function(){ lbMove(1); };
+  lb.addEventListener('click', function(e){ if(e.target===lb) lbClose(); });
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('on')) return;
+    if(e.key==='Escape') lbClose(); if(e.key==='ArrowLeft') lbMove(-1); if(e.key==='ArrowRight') lbMove(1);
+  });
+  var tx = null;
+  lb.addEventListener('touchstart', function(e){ tx = e.touches[0].clientX; }, {passive:true});
+  lb.addEventListener('touchend', function(e){ if(tx===null) return; var dx = e.changedTouches[0].clientX - tx; if(Math.abs(dx)>50) lbMove(dx<0?1:-1); tx = null; });
+
+  /* ── 설비 ── */
+  safe('equipmentMain', function(){
+    $('eqMain').innerHTML = list('equipmentMain').map(function(e){
+      var rows = (e.specs||[]).map(function(s){ return '<tr><td>'+esc(s[0])+'</td><td>'+esc(s[1])+'</td></tr>'; }).join('');
+      return '<article class="eq rv"><div class="ph"><img src="'+esc(e.img)+'" alt="'+esc(e.name)+'" loading="lazy"></div>'+
+        '<div class="eq-b"><h3>'+esc(e.name)+'</h3><p class="s">'+esc(e.sub)+'</p><table>'+rows+'</table></div></article>';
     }).join('');
   });
-})();
-
-/* ── 헤더: 스크롤 숨김 + 맨위 버튼 ── */
-var hdr=document.getElementById('hdr'), topbtn=document.getElementById('topbtn'), lastY=0;
-addEventListener('scroll',function(){
-  var y=pageYOffset;
-  hdr.classList.toggle('hide', y>lastY && y>260 && !document.body.classList.contains('menu-open'));
-  topbtn.classList.toggle('on', y>700);
-  lastY=y;
-},{passive:true});
-topbtn.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
-
-/* ── 모바일 메뉴 ── */
-var burger=document.getElementById('burger');
-burger.onclick=function(){document.body.classList.toggle('menu-open')};
-document.querySelectorAll('.m-menu a').forEach(function(a){a.onclick=function(){document.body.classList.remove('menu-open')}});
-
-/* ── 히어로 슬라이드 ── */
-(function(){
-  var slides=[].slice.call(document.querySelectorAll('.slide')), dots=document.getElementById('dots'), cur=0, t;
-  slides.forEach(function(_,i){
-    var b=document.createElement('button'); if(i===0)b.className='on';
-    b.onclick=function(){go(i);reset();}; dots.appendChild(b);
+  safe('equipmentEtc', function(){
+    $('eqEtc').innerHTML = list('equipmentEtc').map(function(e){
+      return '<div class="et"><div class="ph"><img src="'+esc(e.img)+'" alt="'+esc(e.name)+'" loading="lazy"></div><p>'+esc(e.name)+'</p></div>';
+    }).join('');
   });
-  function go(i){
-    slides[cur].classList.remove('on'); dots.children[cur].classList.remove('on');
-    cur=i; slides[cur].classList.add('on'); dots.children[cur].classList.add('on');
-  }
-  function next(){go((cur+1)%slides.length)}
-  function reset(){clearInterval(t); t=setInterval(next,6000)}
-  reset();
-})();
 
-/* ── 등장 애니메이션 + 카운터 ── */
-function showReveal(el){
-  if(el.classList.contains('in')) return;
-  el.classList.add('in');
-  el.querySelectorAll('[data-count]').forEach(runCount);
-}
-var io=new IntersectionObserver(function(es){
-  es.forEach(function(e){
-    if(!e.isIntersecting)return;
-    showReveal(e.target); io.unobserve(e.target);
-  });
-},{threshold:0, rootMargin:'200px 0px 200px 0px'});
-document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
-
-// 최종 안전장치: 스크롤 방식과 무관하게, 일정 시간 뒤엔 위치와 상관없이 전부 보이게 함
-// (콘텐츠가 화면 위치 계산 오차로 영원히 안 보이는 사고를 원천적으로 막기 위함)
-setTimeout(function(){
-  document.querySelectorAll('.reveal:not(.in)').forEach(showReveal);
-}, 2200);
-
-function runCount(el){
-  if(el.dataset.counted) return; el.dataset.counted='1';
-  var end=+el.dataset.count, suf=el.dataset.suffix||'', plain=el.dataset.plain, dur=1400, t0=null;
-  function fmt(n){return plain? String(n) : n.toLocaleString();}
-  function step(ts){
-    if(!t0)t0=ts; var p=Math.min((ts-t0)/dur,1); p=1-Math.pow(1-p,3);
-    el.childNodes[0].nodeValue=fmt(Math.round(end*p));
-    if(p<1)requestAnimationFrame(step); else el.childNodes[0].nodeValue=fmt(end)+suf;
-  }
-  requestAnimationFrame(step);
-}
-
-function runCount(el){
-  if(el.dataset.counted) return; el.dataset.counted='1';
-  var end=+el.dataset.count, suf=el.dataset.suffix||'', plain=el.dataset.plain, dur=1400, t0=null;
-  function fmt(n){return plain? String(n) : n.toLocaleString();}
-  function step(ts){
-    if(!t0)t0=ts; var p=Math.min((ts-t0)/dur,1); p=1-Math.pow(1-p,3);
-    el.childNodes[0].nodeValue=fmt(Math.round(end*p));
-    if(p<1)requestAnimationFrame(step); else el.childNodes[0].nodeValue=fmt(end)+suf;
-  }
-  requestAnimationFrame(step);
-}
-
-/* ── 갤러리 필터 ── */
-document.getElementById('tabs').addEventListener('click',function(ev){
-  var b=ev.target.closest('.tab'); if(!b)return;
-  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on')});
-  b.classList.add('on');
-  var f=b.dataset.f;
-  document.querySelectorAll('.g-item').forEach(function(g){
-    g.classList.toggle('hidden', f!=='all' && g.dataset.cat!==f);
-  });
-});
-/* 사업부 카드 클릭 → 해당 탭으로 */
-document.querySelectorAll('.biz').forEach(function(bz){
-  bz.addEventListener('click',function(){
-    var f=bz.dataset.cat, btn=document.querySelector('.tab[data-f="'+f+'"]');
-    if(btn) setTimeout(function(){btn.click()},400);
-  });
-});
-
-/* ── 라이트박스 ── */
-(function(){
-  var lb=document.getElementById('lb'), im=document.getElementById('lbimg'), cap=document.getElementById('lbcap'), cur=0;
-  var items=function(){return SITE_DATA.products};
-  function visibleIdx(){ // currently filtered list indexes
-    return [].slice.call(document.querySelectorAll('.g-item:not(.hidden)')).map(function(g){return +g.dataset.i});
-  }
-  function open(i){cur=i; var p=items()[i]; im.src=p.img; cap.textContent=p.name; lb.classList.add('on'); document.body.style.overflow='hidden';}
-  function close(){lb.classList.remove('on'); document.body.style.overflow='';}
-  function move(dir){
-    var v=visibleIdx(), pos=v.indexOf(cur);
-    open(v[(pos+dir+v.length)%v.length]);
-  }
-  document.getElementById('gal').addEventListener('click',function(ev){
-    var g=ev.target.closest('.g-item'); if(g) open(+g.dataset.i);
-  });
-  document.getElementById('lbx').onclick=close;
-  document.getElementById('lbpv').onclick=function(){move(-1)};
-  document.getElementById('lbnx').onclick=function(){move(1)};
-  lb.addEventListener('click',function(e){if(e.target===lb)close()});
-  addEventListener('keydown',function(e){
-    if(!lb.classList.contains('on'))return;
-    if(e.key==='Escape')close(); if(e.key==='ArrowLeft')move(-1); if(e.key==='ArrowRight')move(1);
-  });
-})();
-
-/* ── 현재 섹션 메뉴 하이라이트 ── */
-(function(){
-  var links=[].slice.call(document.querySelectorAll('#deskmenu a'));
-  var map={};
-  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
-  var obs=new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if(e.isIntersecting){
-        links.forEach(function(a){a.classList.remove('on')});
-        var a=map[e.target.id]; if(a)a.classList.add('on');
-      }
+  /* ── 연혁 (연도별로 묶기) ── */
+  safe('history', function(){
+    var groups = [], map = {};
+    list('history').forEach(function(h){
+      var p = String(h.date).split('.'), y = p[0], m = p[1] || '';
+      if(!map[y]){ map[y] = { y:y, items:[] }; groups.push(map[y]); }
+      map[y].items.push({ m:m, t:h.text });
     });
-  },{rootMargin:'-40% 0px -55% 0px'});
-  Object.keys(map).forEach(function(id){var s=document.getElementById(id); if(s)obs.observe(s)});
+    $('hist').innerHTML = groups.map(function(g){
+      return '<div class="yr"><h3>'+esc(g.y)+'</h3><ul>'+g.items.map(function(it){
+        return '<li><span class="m">'+(it.m ? esc(it.m) : '')+'</span><span>'+esc(it.t)+'</span></li>';
+      }).join('')+'</ul></div>';
+    }).join('');
+  });
+
+  /* ── 헤더 / 메뉴 ── */
+  var hdr = $('hdr'), hero = $('top');
+  function onScroll(){ hdr.classList.toggle('solid', window.scrollY > hero.offsetHeight - 90 || document.body.classList.contains('menu-open')); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  $('burger').addEventListener('click', function(){
+    var open = document.body.classList.toggle('menu-open');
+    this.setAttribute('aria-expanded', open); this.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    document.body.style.overflow = open ? 'hidden' : ''; onScroll();
+  });
+  [].forEach.call(document.querySelectorAll('.mnav a'), function(a){
+    a.addEventListener('click', function(){ document.body.classList.remove('menu-open'); document.body.style.overflow=''; $('burger').setAttribute('aria-expanded', false); onScroll(); });
+  });
+
+  /* 현재 위치 메뉴 표시 */
+  var links = [].slice.call(document.querySelectorAll('#nav a'));
+  if('IntersectionObserver' in window){
+    var so = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ links.forEach(function(a){ a.classList.toggle('cur', a.getAttribute('href')==='#'+e.target.id); }); } });
+    }, { rootMargin:'-45% 0px -50% 0px' });
+    links.forEach(function(a){ var s = document.querySelector(a.getAttribute('href')); if(s) so.observe(s); });
+  }
+
+  /* ── 등장 효과 (안전장치 포함) ── */
+  var rvs = [].slice.call(document.querySelectorAll('.rv'));
+  function show(el){ el.classList.add('in'); }
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ show(e.target); io.unobserve(e.target); } }); }, { rootMargin:'0px 0px -8% 0px' });
+    rvs.forEach(function(el){ io.observe(el); });
+  } else rvs.forEach(show);
+  setTimeout(function(){ rvs.forEach(show); }, 2500);
 })();
 </script>
 </body>
